@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#FF7A00" id="metaThemeColor" />
+<title>深圳亲子7天6夜自由行手账</title>
+<style>
+  :root {
+    --bg: #FFF9F2;
+    --card: #FFFFFF;
+    --text: #1F2937;
+    --subtext: #6B7280;
+    --border: #FDE6D2;
+    --primary: #FF7A00;
+    --primary-light: #FFF0E0;
+    --primary-grad: linear-gradient(135deg, #FF8A00 0%, #FF5500 100%);
+    --accent: #0EA5E9;
+    --accent-light: #E0F2FE;
+    --shadow: 0 8px 20px rgba(255, 122, 0, 0.12);
+  }
+  body.theme-purple {
+    --bg: #F8F5FF;
+    --card: #FFFFFF;
+    --text: #1E1B4B;
+    --subtext: #6B7280;
+    --border: #E9D5FF;
+    --primary: #7C3AED;
+    --primary-light: #F3E8FF;
+    --primary-grad: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+    --accent: #EC4899;
+    --accent-light: #FCE7F3;
+    --shadow: 0 8px 20px rgba(124, 58, 237, 0.14);
+  }
+  body.theme-mint {
+    --bg: #F0FDF9;
+    --card: #FFFFFF;
+    --text: #064E3B;
+    --subtext: #4B5563;
+    --border: #CCFBF1;
+    --primary: #0D9488;
+    --primary-light: #CCFBF1;
+    --primary-grad: linear-gradient(135deg, #10B981 0%, #0284C7 100%);
+    --accent: #0284C7;
+    --accent-light: #E0F2FE;
+    --shadow: 0 8px 20px rgba(13, 148, 136, 0.12);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 84px;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .top-header {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .date-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .family-tag {
+    display: inline-block;
+    background: #F3F4F6;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 800;
+  }
+  .ledger-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .theme-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    background: #F3F4F6;
+    padding: 5px;
+    border-radius: 14px;
+  }
+  .theme-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 4px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4B5563;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .theme-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .base-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    background: var(--primary-light);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .copy-mini {
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .day-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex: 0 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 12px;
+    text-align: center;
+    cursor: pointer;
+    min-width: 86px;
+  }
+  .day-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+  }
+  .day-tab .d-num { font-size: 12px; font-weight: 800; }
+  .day-tab .d-date { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+
+  .hero-card {
+    background: var(--primary-grad);
+    color: #fff;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hero-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 4px 0 8px;
+  }
+  .hero-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.95;
+    margin: 0 0 14px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .stat-label { font-size: 11px; opacity: 0.85; }
+  .stat-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+  .tip-banner {
+    background: var(--card);
+    border-left: 4px solid var(--primary);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .tip-banner strong { color: var(--primary); display: block; margin-bottom: 3px; }
+
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    transition: opacity 0.2s;
+  }
+  .item-card.done {
+    opacity: 0.62;
+    background: #F9FAFB;
+  }
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .time-badge {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .check-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .item-card.done .check-btn {
+    background: var(--primary);
+    color: #fff;
+  }
+  .item-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 4px 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .tag.cost {
+    background: #FEF3C7;
+    color: #B45309;
+  }
+  .item-detail {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--subtext);
+    margin: 0;
+  }
+  .sub-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 4px;
+    z-index: 50;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--subtext);
+    cursor: pointer;
+  }
+  .nav-btn.active { color: var(--primary); }
+  .nav-icon { font-size: 18px; }
+
+  .modal-section { display: none; }
+  .modal-section.active { display: block; }
+
+  .place-row {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .place-name { font-weight: 800; font-size: 15px; }
+  .place-sub { font-size: 12px; color: var(--subtext); margin-top: 2px; }
+  .copy-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111827;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="toast" id="toast">已复制</div>
+
+<div class="container">
+  <div class="top-header">
+    <div class="header-row">
+      <div>
+        <span class="date-badge">2026.12.26 – 2027.01.01</span>
+        <span class="family-tag">👨‍👩‍👧‍👦 2大2小 (13岁 & 9岁)</span>
+        <h1>深圳亲子7天6夜自由行手账</h1>
+      </div>
+      <button class="ledger-btn" onclick="switchView('ledger')">💰 4人账本</button>
+    </div>
+
+    <div class="theme-bar">
+      <button class="theme-btn active" id="btn-orange" onclick="setTheme('orange')">☀️ 活力阳光橙</button>
+      <button class="theme-btn" id="btn-purple" onclick="setTheme('purple')">🚀 奇幻科技紫</button>
+      <button class="theme-btn" id="btn-mint" onclick="setTheme('mint')">🌊 海岸薄荷绿</button>
+    </div>
+
+    <div class="base-bar">
+      <div>🏠 基地：<strong>深圳富轩服务公寓</strong></div>
+      <button class="copy-mini" onclick="copyText('深圳富轩服务公寓')">📋 复制</button>
+      <div class="progress-wrap">进度 <span id="totalProgress">0%</span></div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: DAILY ITINERARY -->
+  <div id="view-itinerary" class="modal-section active">
+    <div class="day-tabs" id="dayTabs"></div>
+    <div id="dayContent"></div>
+  </div>
+
+  <!-- VIEW 2: TAXI / MAP NAMES -->
+  <div id="view-places" class="modal-section">
+    <div class="tip-banner">
+      <strong>🚕 滴滴叫车 / 高德地图一键复制库</strong>
+      点击右侧按钮即可复制标准简体地名，直接粘贴到滴滴出行或高德地图，再也不怕语音辨识错别字！
+    </div>
+    <div id="placesList"></div>
+  </div>
+
+  <!-- VIEW 3: 4-PERSON LEDGER -->
+  <div id="view-ledger" class="modal-section">
+    <div class="hero-card">
+      <div class="hero-pill">💰 全家 4 人交通 + 门票预算总览</div>
+      <div class="hero-title">预估总计：约 ¥553 元</div>
+      <p class="hero-desc">按 2 位成人（全票）+ 2 位儿童（13岁与9岁，深圳地铁身高1.2-1.5米或6-14周岁享半价优惠）估算，不含正餐购物。</p>
+    </div>
+    <div id="ledgerList"></div>
+  </div>
+
+  <!-- VIEW 4: GUIDE & TIPS -->
+  <div id="view-tips" class="modal-section">
+    <div class="tip-banner">
+      <strong>🚇 深圳地铁儿童购票贴士</strong>
+      6至14周岁儿童（凭有效证件或现场购儿童半价票）享深圳地铁 <strong>5折优惠</strong>，可直接用支付宝/微信乘车码或地铁站自助售票机购买半价单程票。
+    </div>
+    <div class="tip-banner">
+      <strong>🏛️ 预约与闭馆提醒（已整天对换周一与周三）</strong>
+      • <strong>深圳博物馆（12/27 周日）</strong>：免费免预约，安排在周日，避开了周一闭馆日。<br/>
+      • <strong>DAY 3（12/28 周一）</strong>：原 DAY 5 整天行程调上来（大鹏所城 + 华润笋岗万象广场），避开了南头古城展馆周一休馆。<br/>
+      • <strong>DAY 5（12/30 周三）</strong>：原 DAY 3 整天行程调过去（南头古城 + 东门老街），周三南头古城历史展馆正常开放。<br/>
+      • <strong>深圳科学技术馆（12/29 周二）</strong>：务必提前在微信「深圳科学技术馆」公众号实名购票（4人约 ¥164）。<br/>
+      • <strong>华强北茂业海底捞（12/31 跨年夜）</strong>：建议 17:30 先在微信「海底捞」小程序线上取号，免现场久等。
+    </div>
+    <div class="tip-banner">
+      <strong>🎆 12/31 跨年夜早睡版温馨仪式</strong>
+      因 1/1 早上 05:00 需起床赶早班机，不建议熬夜去世界之窗人挤人。傍晚在深业上城拍跨年全家福、晚上在茂业海底捞热闹聚餐，21:30 前搭7号线直达回笋岗，买个小蛋糕回公寓边看跨年晚会直播边许愿，22:30 安心休息！
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-btn active" id="nav-itinerary" onclick="switchView('itinerary')">
+    <span class="nav-icon">🗺️</span><span>今日行程</span>
+  </button>
+  <button class="nav-btn" id="nav-places" onclick="switchView('places')">
+    <span class="nav-icon">🚕</span><span>叫车地名库</span>
+  </button>
+  <button class="nav-btn" id="nav-ledger" onclick="switchView('ledger')">
+    <span class="nav-icon">💰</span><span>4人费用账本</span>
+  </button>
+  <button class="nav-btn" id="nav-tips" onclick="switchView('tips')">
+    <span class="nav-icon">💡</span><span>乘车与预约</span>
+  </button>
+</div>
+
+<script>
+const tripData = [
+  {
+    day: "DAY 1",
+    date: "12/26 周六",
+    title: "深夜抵达 · 安顿入住",
+    desc: "凌晨抵达深圳宝安国际机场，直接叫网约车点对点送达公寓办理入住，好好休息储备体力！",
+    budget: "¥105",
+    transport: "滴滴快车/包车",
+    pace: "轻松休整",
+    tipTitle: "凌晨抵达机场贴士",
+    tipText: "航班凌晨 00:45 抵达，带着两位孩子建议直接在机场「网约车指定上车区」叫滴滴快车或提前预约接机，约 45 分钟直达笋岗公寓楼下。",
+    items: [
+      {
+        id: "d1-1",
+        time: "00:45 - 01:30",
+        title: "深圳宝安国际机场 → 深圳富轩服务公寓",
+        copy: "深圳富轩服务公寓",
+        tags: ["滴滴/包车 · 约45分钟", "点对点直达"],
+        cost: "4人共约 ¥105",
+        detail: "机场地面交通中心网约车上车点出发，走高速直达罗湖笋岗住处，办好入住即刻休息。"
+      }
+    ]
+  },
+  {
+    day: "DAY 2",
+    date: "12/27 周日",
+    title: "历史文化与华强北科技迷宫",
+    desc: "上午参观深圳博物馆了解城市变迁（避开周一闭馆），午后逛卓悦中心与华强北电子科技街。",
+    budget: "¥24",
+    transport: "地铁7/2/10号线",
+    pace: "充实好逛",
+    tipTitle: "周日路线小贴士",
+    tipText: "深圳博物馆周一闭馆，安排在周日（12/27）刚刚好！全天地铁换乘顺畅，适合带孩子体验深圳硬核科技氛围。",
+    items: [
+      {
+        id: "d2-1",
+        time: "10:45 - 11:30",
+        title: "公寓 → 笋岗站 → 深圳博物馆（历史民俗馆）",
+        copy: "深圳博物馆历史民俗馆",
+        tags: ["步行20分 + 地铁25分", "7号线转2号线市民中心站B口"],
+        cost: "4人地铁 ¥9",
+        detail: "笋岗站搭7号线（往西丽湖方向）至华强北站，站内换乘2号线（往赤湾方向）至市民中心站B口出站步行5分钟。"
+      },
+      {
+        id: "d2-2",
+        time: "11:30 - 14:00",
+        title: "深圳博物馆深度参观",
+        copy: "深圳博物馆历史民俗馆",
+        tags: ["停留 2.5 小时", "营业 10:00-18:00"],
+        cost: "免费免预约",
+        detail: "带孩子看古代深圳、近代深圳与改革开放展厅，互动展项丰富，冷气充足。"
+      },
+      {
+        id: "d2-3",
+        time: "14:05 - 15:30",
+        title: "One Avenue 卓悦中心午餐",
+        copy: "One Avenue卓悦中心",
+        tags: ["地铁1站至岗厦北站", "停留 1.5 小时"],
+        cost: "4人地铁 ¥6",
+        detail: "从市民中心站搭2号线坐1站到岗厦北站直达卓悦中心，商场餐饮选择极多，全家享用午餐。"
+      },
+      {
+        id: "d2-4",
+        time: "15:35 - 19:40",
+        title: "华强北电子科技迷宫 & 步行街晚餐",
+        copy: "华强北商业步行街",
+        tags: ["地铁2号线至华强北站", "停留 4 小时"],
+        cost: "4人地铁 ¥6",
+        detail: "逛赛格/华强电子世界看各类新奇数码、无人机与潮玩配件，晚上直接在华强北步行街享用晚餐。",
+        subs: ["科技迷宫数码探索（1.5小时）", "华强北步行街逛街（1小时）", "华强北商圈晚餐（1小时）"]
+      },
+      {
+        id: "d2-5",
+        time: "19:40 - 20:15",
+        title: "华强北站 → 笋岗站 → 返回公寓",
+        copy: "深圳富轩服务公寓",
+        tags: ["7号线直达免换乘", "车程10分 + 步行20分"],
+        cost: "4人地铁 ¥9",
+        detail: "华强北站搭7号线（往太安方向）坐5站直达笋岗站，步行回公寓休息。"
+      }
+    ]
+  },
+  {
+    day: "DAY 3",
+    date: "12/28 周一",
+    title: "大鹏所城、较场尾海滩与笋岗万象广场",
+    desc: "由原 DAY 5 整天行程调至周一（12/28），避开南头古城展馆周一休馆，白天前往大鹏所城与较场尾，晚上回华润笋岗万象广场晚餐逛街。",
+    budget: "¥128",
+    transport: "地铁 + 巴士 + 步行",
+    pace: "整天对换",
+    tipTitle: "周一整天对换提醒",
+    tipText: "这整天是原本 DAY 5 的安排调到周一（12/28），完整保留原路线与时段，方便避开南头古城展馆周一闭馆。",
+    items: [
+      {
+        id: "d3-1",
+        time: "09:30 - 10:45",
+        title: "深圳富轩服务公寓 → 笋岗站 → 黄贝岭站 → 溪涌站 → 大鹏所城",
+        copy: "大鹏所城",
+        tags: ["步行20分 + 地铁55分 + 巴士45分", "原 DAY 5 路线"],
+        cost: "4人合计约 ¥64",
+        detail: "从笋岗公寓出发经笋岗站、黄贝岭站、溪涌站转乘巴士前往大鹏所城。"
+      },
+      {
+        id: "d3-2",
+        time: "10:45 - 14:45",
+        title: "大鹏所城 & 较场尾海滩（共4.5小时）",
+        copy: "较场尾",
+        tags: ["停留 4.5 小时", "明清古街/海防历史展馆/午餐/较场尾海滩"],
+        cost: "按需消费",
+        detail: "按原安排包含明清古街（1.5小时）、海防历史展馆（1小时）、午餐（1小时）、较场尾海滩（1小时）。",
+        subs: ["明清古街（1.5小时）", "海防历史展馆（1小时）", "午餐（1小时）", "较场尾海滩（1小时）"]
+      },
+      {
+        id: "d3-3",
+        time: "14:45 - 16:25",
+        title: "大鹏所城 → 溪涌站 → 黄贝岭站 → 笋岗站 → 深圳富轩服务公寓",
+        copy: "深圳富轩服务公寓",
+        tags: ["巴士45分 + 地铁55分 + 步行20分", "返回公寓休息"],
+        cost: "4人合计约 ¥64",
+        detail: "搭巴士回溪涌站，转地铁经黄贝岭站、笋岗站步行返回深圳富轩服务公寓。"
+      },
+      {
+        id: "d3-4",
+        time: "19:00 - 21:00",
+        title: "深圳富轩服务公寓 → 华润笋岗万象广场（晚餐 & 逛街）",
+        copy: "华润笋岗万象广场",
+        tags: ["步行10分钟", "停留 2 小时 · 营业10:00-22:00"],
+        cost: "按需消费",
+        detail: "晚上前往华润笋岗万象广场享用晚餐（1小时）与逛街（1小时），21:00 步行10分钟返回公寓。",
+        subs: ["晚餐（1小时）", "逛街（1小时）"]
+      }
+    ]
+  },
+  {
+    day: "DAY 4",
+    date: "12/29 周二",
+    title: "深圳科学技术馆与深圳湾公园",
+    desc: "上午参观深圳科学技术馆，傍晚前往深圳湾公园看黄昏夜景与晚餐。",
+    budget: "¥228",
+    transport: "地铁6号线 + 9号线",
+    pace: "科技重头戏",
+    tipTitle: "科学技术馆购票提醒",
+    tipText: "深圳科学技术馆（光明站）非常热门，请务必提前在微信搜索「深圳科学技术馆」官方小程序预约购买周二门票（2大2小合计约 ¥164）。",
+    items: [
+      {
+        id: "d4-1",
+        time: "09:00 - 10:25",
+        title: "深圳富轩服务公寓 → 笋岗站 → 八卦岭站 → 光明站",
+        copy: "深圳科学技术馆",
+        tags: ["步行20分 + 地铁65分", "原 DAY 4 路线"],
+        cost: "4人地铁 ¥40",
+        detail: "从笋岗公寓经笋岗站、八卦岭站前往光明站，步行5分钟至深圳科学技术馆。"
+      },
+      {
+        id: "d4-2",
+        time: "10:25 - 16:30",
+        title: "深圳科学技术馆（共6小时）",
+        copy: "深圳科学技术馆",
+        tags: ["停留 6 小时", "营业 10:00-17:00"],
+        cost: "4人门票约 ¥164",
+        detail: "按原安排包含二楼预厅（0.5小时）、五楼宇宙探源厅（1.5小时）、午餐（1小时）、四楼智慧产业厅（1.5小时）、三楼美好生活厅（1小时）、二楼科技影视（0.5小时）。",
+        subs: ["二楼预厅（0.5小时）", "五楼宇宙探源厅（1.5小时）", "午餐（1小时）", "四楼智慧产业厅（1.5小时）", "三楼美好生活厅（1小时）", "二楼科技影视（0.5小时）"]
+      },
+      {
+        id: "d4-3",
+        time: "16:30 - 18:05",
+        title: "深圳科学技术馆 → 光明站 → 银湖站 → 深圳湾公园站",
+        copy: "深圳湾公园",
+        tags: ["步行5分 + 地铁90分", "前往深圳湾公园"],
+        cost: "4人地铁 ¥32",
+        detail: "自光明站搭地铁经银湖站至深圳湾公园站，步行5分钟入园。"
+      },
+      {
+        id: "d4-4",
+        time: "18:05 - 21:05",
+        title: "深圳湾公园（黄昏夜景 & 晚餐）",
+        copy: "深圳湾公园",
+        tags: ["停留 3 小时", "黄昏夜景2小时 + 晚餐1小时"],
+        cost: "按需消费",
+        detail: "按原安排包含黄昏夜景（2小时）与晚餐（1小时）。",
+        subs: ["黄昏夜景（2小时）", "晚餐（1小时）"]
+      },
+      {
+        id: "d4-5",
+        time: "21:05 - 21:50",
+        title: "深圳湾公园 → 深圳湾公园站 → 红岭北站 → 笋岗站 → 深圳富轩服务公寓",
+        copy: "深圳富轩服务公寓",
+        tags: ["步行5分 + 地铁40分 + 步行20分", "返回公寓"],
+        cost: "4人地铁 ¥20",
+        detail: "自深圳湾公园站经红岭北站、笋岗站步行返回深圳富轩服务公寓。"
+      }
+    ]
+  },
+  {
+    day: "DAY 5",
+    date: "12/30 周三",
+    title: "南头古城与东门老街",
+    desc: "由原 DAY 3 整天行程调至周三（12/30），此时南头古城内展馆正常开放，上午逛南头古城，下午前往东门老街，晚上搭滴滴回公寓。",
+    budget: "¥63",
+    transport: "地铁 + 滴滴",
+    pace: "整天对换",
+    tipTitle: "周三整天对换提醒",
+    tipText: "这整天是原本 DAY 3 的安排调到周三（12/30），完整保留原路线与时段，周三南头古城历史展馆正常开放。",
+    items: [
+      {
+        id: "d5-1",
+        time: "09:15 - 10:35",
+        title: "深圳富轩服务公寓 → 笋岗站 → 西丽站 → 中山公园站 → 南头古城东门",
+        copy: "南头古城",
+        tags: ["步行20分 + 地铁55分 + 步行5分", "原 DAY 3 路线"],
+        cost: "4人地铁 ¥24",
+        detail: "从笋岗公寓经笋岗站、西丽站至中山公园站，步行5分钟至南头古城东门。"
+      },
+      {
+        id: "d5-2",
+        time: "10:35 - 14:35",
+        title: "南头古城东门 → 南头古城（共4小时）",
+        copy: "南头古城",
+        tags: ["停留 4 小时", "历史展馆/文创店/南头古城午餐"],
+        cost: "按需消费",
+        detail: "按原安排包含历史展馆（1.5小时）、文创店（1.5小时）、南头古城午餐（1小时）。",
+        subs: ["历史展馆（1.5小时）", "文创店（1.5小时）", "南头古城午餐（1小时）"]
+      },
+      {
+        id: "d5-3",
+        time: "14:35 - 15:40",
+        title: "南头古城南门 → 南头古城站 → 桃园站 → 老街站",
+        copy: "东门老街",
+        tags: ["步行10分 + 地铁55分", "前往老街站"],
+        cost: "4人地铁 ¥24",
+        detail: "自南头古城南门步行至南头古城站，搭地铁经桃园站至老街站。"
+      },
+      {
+        id: "d5-4",
+        time: "15:40 - 19:40",
+        title: "老街站 → 东门老街（共4小时）",
+        copy: "东门老街",
+        tags: ["停留 4 小时", "营业 10:00-22:30"],
+        cost: "按需消费",
+        detail: "按原安排包含道地小吃（1.5小时）、步行街（1.5小时）、电玩游乐城（1小时）。",
+        subs: ["道地小吃（1.5小时）", "步行街（1.5小时）", "电玩游乐城（1小时）"]
+      },
+      {
+        id: "d5-5",
+        time: "19:40 - 19:55",
+        title: "东门老街 → 深圳富轩服务公寓",
+        copy: "深圳富轩服务公寓",
+        tags: ["滴滴 · 约15分钟", "返回公寓"],
+        cost: "4人共约 ¥15",
+        detail: "自东门老街搭滴滴约15分钟返回深圳富轩服务公寓。"
+      }
+    ]
+  },
+  {
+    day: "DAY 6",
+    date: "12/31 周四",
+    title: "跨年顺路大串联 · 万象城与深业上城",
+    desc: "不走回头路的完美跨年路线：罗湖万象城滑冰 → 点都德饮茶 → 深业上城彩色小镇 → 华强北茂业海底捞 → 7号线直达回公寓！",
+    budget: "¥36",
+    transport: "地铁全程顺路",
+    pace: "跨年压轴",
+    tipTitle: "🎆 早睡版温馨跨年安排（重要！）",
+    tipText: "因明早 05:00 需起床赶早班机，今晚不建议熬夜去人挤人。17:30 先在微信「海底捞」小程序线上取号，吃完火锅 21:30 前搭7号线直达回笋岗，买个小蛋糕回公寓看跨年晚会直播许愿，22:30 安心睡觉！",
+    items: [
+      {
+        id: "d6-1",
+        time: "09:45 - 13:20",
+        title: "罗湖万象城潮流逛街 & 冰纷万象滑冰场",
+        copy: "深圳罗湖万象城",
+        tags: ["7号线转9号线鹿丹村站", "营业 10:00-22:00"],
+        cost: "4人地铁 ¥8",
+        detail: "笋岗站搭7号线坐2站到红岭北站，换乘9号线坐3站到鹿丹村站C口步行5分钟即达万象城，体验室内真冰滑冰场。"
+      },
+      {
+        id: "d6-2",
+        time: "13:20 - 15:00",
+        title: "大剧院站 → 科学馆站 → 点都德（iN城市广场店）饮茶",
+        copy: "点都德(新城市广场店)",
+        tags: ["1号线坐1站至科学馆站F口", "停留 1.5 小时"],
+        cost: "4人地铁 ¥8",
+        detail: "从万象城步行至大剧院站，搭1号线（往机场东方向）坐1站到科学馆站F口出站，享用经典广式早茶点心（金莎红米肠、虾饺皇必点）。"
+      },
+      {
+        id: "d6-3",
+        time: "15:00 - 18:50",
+        title: "科学馆站 → 岗厦站 → 冬瓜岭站 → 深业上城 UpperHills",
+        copy: "深业上城",
+        tags: ["1号线转10号线 · 冬瓜岭站E口", "停留 3.5 小时"],
+        cost: "4人地铁 ¥12",
+        detail: "科学馆站搭1号线坐2站至岗厦站，换乘10号线（往双拥街方向）坐3站至冬瓜岭站，走室内空调连廊直达深业上城！",
+        subs: ["L3层 LOFT 户外多巴胺彩色小镇拍全家福（1小时）", "空中景观生态连廊漫步通往莲花山/笔架山方向（1小时）", "室内潮玩精品店与下午茶（1.5小时）"]
+      },
+      {
+        id: "d6-4",
+        time: "18:50 - 21:40",
+        title: "冬瓜岭站 → 华新站 → 华强北站 · 茂业天地9楼海底捞",
+        copy: "海底捞火锅(华强北茂业店)",
+        tags: ["10号线坐2站转7号线坐1站", "华强北站A口直达商场"],
+        cost: "4人地铁 ¥8",
+        detail: "冬瓜岭站搭10号线（往福田口岸方向）坐2站至华新站，转7号线（往太安方向）坐1站至华强北站A口出站，乘电梯直上茂业天地9楼吃海底捞跨年大餐，饭后逛B1负一层或华强北步行街消食。"
+      },
+      {
+        id: "d6-5",
+        time: "21:40 - 21:55",
+        title: "华强北站 → 7号线一趟直达笋岗站 → 回公寓打包休息",
+        copy: "深圳富轩服务公寓",
+        tags: ["7号线往太安方向 · 坐5站免换乘", "车程10分钟"],
+        cost: "4人地铁 ¥0",
+        detail: "茂业天地门口进华强北站，搭7号线（往太安方向）坐5站一趟直达笋岗站，顺路买小蛋糕回公寓庆祝跨年并整理行李。"
+      }
+    ]
+  },
+  {
+    day: "DAY 7",
+    date: "01/01 周五",
+    title: "元旦清晨返程 · 平安回家",
+    desc: "带着满满的深圳亲子回忆与照片，清晨出发前往深圳宝安国际机场，顺利返程！",
+    budget: "¥105",
+    transport: "滴滴/预约送机",
+    pace: "准时出发",
+    tipTitle: "元旦早班机送机提醒",
+    tipText: "1月1日早上 05:30 出发，建议前一晚（12/31）睡前就在滴滴出行或携程提前预约好「05:30 预约送机专车」，确保准时上车不误机。",
+    items: [
+      {
+        id: "d7-1",
+        time: "05:30 - 06:15",
+        title: "深圳富轩服务公寓 → 深圳宝安国际机场",
+        copy: "深圳宝安国际机场",
+        tags: ["提前预约送机 · 约45分钟", "请核对护照/证件与充电宝"],
+        cost: "4人共约 ¥105",
+        detail: "05:00 起床洗漱退房，05:30 乘预约车直达深圳宝安国际机场办理值机手续。"
+      }
+    ]
+  }
+];
+
+const quickPlaces = [
+  { name: "深圳富轩服务公寓", sub: "罗湖区笋岗站 · 全程住宿基地" },
+  { name: "深圳宝安国际机场", sub: "Day 1 抵达 & Day 7 返程" },
+  { name: "深圳博物馆历史民俗馆", sub: "Day 2 · 市民中心站B口" },
+  { name: "One Avenue卓悦中心", sub: "Day 2 · 岗厦北站午餐" },
+  { name: "华强北商业步行街", sub: "Day 2 & Day 6 · 华强北站" },
+  { name: "大鹏所城", sub: "Day 3（周一）· 东部海防古城" },
+  { name: "较场尾", sub: "Day 3（周一）· 大鹏海滩" },
+  { name: "华润笋岗万象广场", sub: "Day 3（周一）· 公寓附近晚餐逛街" },
+  { name: "深圳科学技术馆", sub: "Day 4（周二）· 6号线光明站" },
+  { name: "深圳湾公园", sub: "Day 4（周二）· 9号线深圳湾公园站" },
+  { name: "南头古城", sub: "Day 5（周三）· 中山公园站D口（展馆周三开放）" },
+  { name: "东门老街", sub: "Day 5（周三）· 老街站" },
+  { name: "深圳罗湖万象城", sub: "Day 6 · 鹿丹村站 / 大剧院站" },
+  { name: "点都德(新城市广场店)", sub: "Day 6 · 科学馆站F口 iN城市广场2楼" },
+  { name: "深业上城", sub: "Day 6 · 10号线冬瓜岭站E口连廊直达" },
+  { name: "海底捞火锅(华强北茂业店)", sub: "Day 6 · 华强北站A口 茂业天地9楼" }
+];
+
+const ledgerItems = [
+  { title: "Day 1 机场接机滴滴/包车", sub: "宝安机场 → 笋岗公寓（凌晨点对点）", amount: "¥105" },
+  { title: "Day 2 市区地铁全天（4人）", sub: "2大2小往返市民中心/卓悦/华强北", amount: "¥24" },
+  { title: "Day 3 大鹏所城往返地铁+巴士（4人）", sub: "笋岗 ↔ 溪涌站地铁 + 接驳巴士往返", amount: "¥128" },
+  { title: "Day 4 深圳科学技术馆门票（4人）", sub: "2大2小官方预约购票估算", amount: "¥164" },
+  { title: "Day 4 光明+深圳湾全天地铁（4人）", sub: "往返光明站及深圳湾公园站", amount: "¥64" },
+  { title: "Day 5 南头古城+东门地铁 & 滴滴（4人）", sub: "4人地铁 ¥48 + 东门回公寓滴滴 ¥15", amount: "¥63" },
+  { title: "Day 6 跨年顺路全天地铁（4人）", sub: "万象城 → 科学馆 → 冬瓜岭 → 华强北 → 笋岗", amount: "¥36" },
+  { title: "Day 7 清晨送机滴滴/预约车", sub: "05:30 笋岗公寓 → 宝安国际机场", amount: "¥105" }
+];
+
+let currentDay = 0;
+let completed = JSON.parse(localStorage.getItem('sz_trip_done_2026') || '{}');
+
+function setTheme(theme) {
+  document.body.className = theme === 'orange' ? '' : 'theme-' + theme;
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + theme).classList.add('active');
+  const colors = { orange: '#FF7A00', purple: '#7C3AED', mint: '#0D9488' };
+  document.getElementById('metaThemeColor').setAttribute('content', colors[theme]);
+  localStorage.setItem('sz_trip_theme', theme);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('已复制：' + text);
+  }
+}
+
+function toggleDone(id) {
+  completed[id] = !completed[id];
+  localStorage.setItem('sz_trip_done_2026', JSON.stringify(completed));
+  renderDay();
+  updateProgress();
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  tripData.forEach(d => d.items.forEach(i => {
+    total++;
+    if (completed[i.id]) done++;
+  }));
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('totalProgress').textContent = pct + '%';
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('dayTabs');
+  wrap.innerHTML = tripData.map((d, idx) => `
+    <div class="day-tab ${idx === currentDay ? 'active' : ''}" onclick="selectDay(${idx})">
+      <div class="d-num">${d.day}</div>
+      <div class="d-date">${d.date}</div>
+    </div>
+  `).join('');
+}
+
+function selectDay(idx) {
+  currentDay = idx;
+  renderTabs();
+  renderDay();
+}
+
+function renderDay() {
+  const d = tripData[currentDay];
+  const doneCount = d.items.filter(i => completed[i.id]).length;
+  const html = `
+    <div class="hero-card">
+      <div class="hero-top">
+        <span class="hero-pill">${d.day} · ${d.date}</span>
+        <span class="hero-pill">已完成 ${doneCount}/${d.items.length}</span>
+      </div>
+      <div class="hero-title">${d.title}</div>
+      <p class="hero-desc">${d.desc}</p>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-label">交通+门票预估</div><div class="stat-val">${d.budget}</div></div>
+        <div class="stat-box"><div class="stat-label">主力交通</div><div class="stat-val">${d.transport}</div></div>
+        <div class="stat-box"><div class="stat-label">游玩节奏</div><div class="stat-val">${d.pace}</div></div>
+      </div>
+    </div>
+
+    <div class="tip-banner">
+      <strong>💡 ${d.tipTitle}</strong>
+      ${d.tipText}
+    </div>
+
+    ${d.items.map(item => {
+      const isDone = !!completed[item.id];
+      return `
+        <div class="item-card ${isDone ? 'done' : ''}">
+          <div class="item-top">
+            <span class="time-badge">🕒 ${item.time}</span>
+            <button class="check-btn" onclick="toggleDone('${item.id}')">${isDone ? '✅ 已完成' : '○ 打卡'}</button>
+          </div>
+          <div class="item-title">
+            <span>${item.title}</span>
+            <button class="copy-mini" onclick="copyText('${item.copy}')">📋 复制地名</button>
+          </div>
+          <div class="tag-row">
+            ${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+            <span class="tag cost">${item.cost}</span>
+          </div>
+          <p class="item-detail">${item.detail}</p>
+          ${item.subs ? `<ul class="sub-list">${item.subs.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
+        </div>
+      `;
+    }).join('')}
+  `;
+  document.getElementById('dayContent').innerHTML = html;
+}
+
+function renderPlaces() {
+  document.getElementById('placesList').innerHTML = quickPlaces.map(p => `
+    <div class="place-row">
+      <div>
+        <div class="place-name">${p.name}</div>
+        <div class="place-sub">${p.sub}</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('${p.name}')">📋 复制</button>
+    </div>
+  `).join('');
+}
+
+function renderLedger() {
+  document.getElementById('ledgerList').innerHTML = ledgerItems.map(l => `
+    <div class="place-row">
+      <div>
+        <div class="place-name">${l.title}</div>
+        <div class="place-sub">${l.sub}</div>
+      </div>
+      <div style="font-weight:800; color:var(--primary); font-size:15px;">${l.amount}</div>
+    </div>
+  `).join('');
+}
+
+function switchView(view) {
+  document.querySelectorAll('.modal-section').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav-' + view).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const savedTheme = localStorage.getItem('sz_trip_theme') || 'orange';
+setTheme(savedTheme);
+renderTabs();
+renderDay();
+renderPlaces();
+renderLedger();
+updateProgress();
+</script>
+</body>
+</html>
