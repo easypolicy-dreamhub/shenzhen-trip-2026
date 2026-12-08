@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>深圳亲子7天6夜自由行手账 (2026.12.26 - 2027.01.01)</title>
+  <style>
+    :root {
+      --bg: #ecfdf5;
+      --surface: #ffffff;
+      --surface-soft: #f0fdf4;
+      --border: #d1fae5;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-grad: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+      --accent: #0284c7;
+      --text: #064e3b;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --tag-bg: #d1fae5;
+      --tag-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
+    }
+
+    body.theme-orange {
+      --bg: #fff7ed;
+      --surface: #ffffff;
+      --surface-soft: #fffbeb;
+      --border: #fed7aa;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-grad: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+      --accent: #db2777;
+      --text: #7c2d12;
+      --tag-bg: #ffedd5;
+      --tag-text: #9a3412;
+      --shadow: 0 4px 14px rgba(234, 88, 12, 0.08);
+    }
+
+    body.theme-purple {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --surface-soft: #faf5ff;
+      --border: #ddd6fe;
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --primary-grad: linear-gradient(135deg, #8b5cf6 0%, #2563eb 100%);
+      --accent: #2563eb;
+      --text: #4c1d95;
+      --tag-bg: #ede9fe;
+      --tag-text: #5b21b6;
+      --shadow: 0 4px 14px rgba(124, 58, 237, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      padding-bottom: 84px;
+      transition: background 0.25s ease;
+    }
+
+    /* Passcode Overlay */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--primary-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #fff;
+    }
+    #lock-screen.hidden { display: none; }
+    .lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #111827;
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .lock-icon { font-size: 40px; margin-bottom: 8px; }
+    .lock-title { font-size: 19px; font-weight: 800; margin: 0 0 6px; color: #064e3b; }
+    .lock-sub { font-size: 13px; color: #6b7280; margin: 0 0 18px; line-height: 1.5; }
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #059669;
+      background: transparent;
+      transition: all 0.15s;
+    }
+    .pin-dot.filled { background: #059669; transform: scale(1.1); }
+    .pin-error { color: #dc2626; font-size: 12px; min-height: 18px; margin-bottom: 10px; font-weight: 600; }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .key-btn {
+      background: #f3f4f6;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f2937;
+      cursor: pointer;
+    }
+    .key-btn:active { background: #d1fae5; }
+    .key-btn.fn { font-size: 14px; color: #4b5563; }
+
+    /* Container */
+    .app-wrap { max-width: 540px; margin: 0 auto; padding: 14px 14px 24px; }
+
+    /* Top Header Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .date-pill {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .top-action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pax-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    /* Countdown & Weather Strip */
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mini-widget {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 10px;
+    }
+    .mini-label { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 3px; }
+    .mini-val { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .mini-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Theme Switcher */
+    .theme-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .theme-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #374151;
+      border-radius: 999px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Base Hotel Strip */
+    .base-strip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .base-name { font-weight: 700; color: var(--text); }
+    .copy-mini {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .progress-badge { font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+    /* Day Selector Pills */
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .day-tabs::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .day-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .day-pill .d-num { font-size: 12px; font-weight: 800; }
+    .day-pill .d-date { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+    /* Real-Time Pace Tracker Bar */
+    .pace-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .pace-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .pace-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+    .pace-badge.behind { background: #fef2f2; color: #b91c1c; }
+    .pace-badge.ahead { background: #eff6ff; color: #1d4ed8; }
+    .pace-msg { font-size: 12px; color: var(--text-main); line-height: 1.45; }
+    .sim-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .sim-row input {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 11px;
+    }
+    .sim-btn {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Day Summary Banner */
+    .day-banner {
+      background: var(--primary-grad);
+      color: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .banner-day-tag {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .banner-done-tag {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .banner-title { font-size: 20px; font-weight: 800; margin: 0 0 6px; line-height: 1.3; }
+    .banner-desc { font-size: 13px; line-height: 1.5; opacity: 0.95; margin: 0 0 12px; }
+    .banner-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 8px;
+    }
+    .metric-box {
+      background: rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 8px 9px;
+    }
+    .metric-lbl { font-size: 11px; opacity: 0.85; margin-bottom: 3px; }
+    .metric-val { font-size: 13px; font-weight: 800; line-height: 1.25; }
+
+    /* Whole-Day Swap Bar */
+    .swap-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .swap-controls { display: flex; align-items: center; gap: 6px; }
+    .swap-select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .swap-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .reset-btn {
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* Tip Box */
+    .tip-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    /* Collapsible Location Cards */
+    .loc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .loc-card.current-active {
+      border: 2px solid var(--primary);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.16);
+    }
+    .loc-card.completed-card { opacity: 0.78; }
+    .loc-header {
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .loc-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: #fff;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .loc-check.checked { background: var(--primary); }
+    .loc-main { flex: 1; min-width: 0; }
+    .loc-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .card-num-badge {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .time-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .live-pill {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .loc-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+    .loc-sub-summary {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .expand-chevron {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      flex-shrink: 0;
+    }
+
+    /* Expanded Body */
+    .loc-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px dashed #e5e7eb;
+      background: #fafafa;
+    }
+    .loc-card.expanded .loc-body { display: block; }
+
+    .action-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .tool-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .section-hdr {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 10px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Activity & Hop Lines with Inline +¥ Button */
+    .step-list { display: flex; flex-direction: column; gap: 6px; }
+    .step-item {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-info { flex: 1; min-width: 0; }
+    .step-time { font-size: 11px; font-weight: 800; color: var(--primary); }
+    .step-route { font-size: 13px; font-weight: 700; color: #1f2937; margin: 2px 0; line-height: 1.35; }
+    .step-note { font-size: 11px; color: #6b7280; line-height: 1.4; }
+    .add-exp-mini {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Multi-Mode Transit Switcher */
+    .mode-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .mode-tab {
+      flex: 1;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
+    .alt-card {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Sub-pages (Places, Expenses, Tips) */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title { font-size: 16px; font-weight: 800; color: var(--text); margin: 0 0 10px; }
+
+    /* Expense Form */
+    .exp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .exp-form input, .exp-form select {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .exp-form .full { grid-column: 1 / -1; }
+    .primary-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .exp-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .exp-stat {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .exp-stat-lbl { font-size: 11px; color: var(--text-muted); }
+    .exp-stat-val { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+    .exp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #f3f4f6;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 10px;
+      z-index: 900;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 2px 8px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-ico { font-size: 18px; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.92);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- Passcode Lock Screen (3825, 7-day device cache) -->
+<div id="lock-screen" class="hidden">
+  <div class="lock-card">
+    <div class="lock-icon">🔐</div>
+    <h2 class="lock-title">深圳亲子行 · 家庭专属手账</h2>
+    <p class="lock-sub">请输入 4 位家庭访问密码<br>解锁后本机 7 天内免重复输入</p>
+    <div class="pin-dots" id="pin-dots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-error" id="pin-error"></div>
+    <div class="keypad">
+      <button class="key-btn" onclick="pressPin('1')">1</button>
+      <button class="key-btn" onclick="pressPin('2')">2</button>
+      <button class="key-btn" onclick="pressPin('3')">3</button>
+      <button class="key-btn" onclick="pressPin('4')">4</button>
+      <button class="key-btn" onclick="pressPin('5')">5</button>
+      <button class="key-btn" onclick="pressPin('6')">6</button>
+      <button class="key-btn" onclick="pressPin('7')">7</button>
+      <button class="key-btn" onclick="pressPin('8')">8</button>
+      <button class="key-btn" onclick="pressPin('9')">9</button>
+      <button class="key-btn fn" onclick="clearPin()">清空</button>
+      <button class="key-btn" onclick="pressPin('0')">0</button>
+      <button class="key-btn fn" onclick="delPin()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-wrap">
+  <!-- Hero Header -->
+  <div class="hero-card">
+    <div class="hero-top">
+      <span class="date-pill">2026.12.26 - 2027.01.01</span>
+      <button class="top-action-btn" onclick="switchNav('expenses')">💰 4人账本</button>
+    </div>
+    <div class="pax-pill">👨‍👩‍👧‍👦 2大2小（13岁 &amp; 9岁）</div>
+    <h1 class="hero-title">深圳亲子7天6夜自由行手账</h1>
+
+    <!-- Countdown + Shenzhen Weather -->
+    <div class="status-grid">
+      <div class="mini-widget">
+        <div class="mini-label">⏳ 出发倒计时</div>
+        <div class="mini-val" id="countdown-val">计算中...</div>
+        <div class="mini-sub" id="countdown-sub">目标：2026.12.26 抵达深圳</div>
+      </div>
+      <div class="mini-widget">
+        <div class="mini-label">🌤️ 深圳天气与穿衣</div>
+        <div class="mini-val" id="weather-val">12°C ~ 21°C 晴爽</div>
+        <div class="mini-sub" id="weather-sub">12月底早晚凉，海边需防风外套</div>
+      </div>
+    </div>
+
+    <!-- Theme Switcher -->
+    <div class="theme-row">
+      <button class="theme-btn" id="btn-theme-orange" onclick="setTheme('orange')">☀️ 活力阳光橙</button>
+      <button class="theme-btn" id="btn-theme-purple" onclick="setTheme('purple')">🚀 奇幻科技紫</button>
+      <button class="theme-btn active" id="btn-theme-green" onclick="setTheme('green')">🌊 海岸薄荷绿</button>
+    </div>
+
+    <!-- Base Hotel Strip -->
+    <div class="base-strip">
+      <span class="base-name">🏠 基地：深圳富轩服务公寓</span>
+      <button class="copy-mini" onclick="copyText('深圳富轩服务公寓（罗湖区笋岗地铁站附近）')">📋 复制</button>
+      <span class="progress-badge" id="overall-progress">进度 0%</span>
+    </div>
+  </div>
+
+  <!-- TAB 1: ITINERARY -->
+  <div id="page-itinerary" class="page-section active">
+    <div class="day-tabs" id="day-tabs"></div>
+
+    <!-- Real-Time Schedule Pace Tracker -->
+    <div class="pace-card">
+      <div class="pace-top">
+        <span style="font-size:12px;font-weight:800;color:var(--text);">⏱️ 实时行程节奏监测</span>
+        <span class="pace-badge" id="pace-badge">待出发预览</span>
+      </div>
+      <div class="pace-msg" id="pace-msg">当前尚未进入行程日，可在下方输入模拟时间测试现场准点提醒。</div>
+      <div class="sim-row">
+        <span>模拟测试时间:</span>
+        <input type="time" id="sim-time-input" value="10:30" />
+        <button class="sim-btn" onclick="applySimTime()">测试当前Day</button>
+        <button class="sim-btn" onclick="clearSimTime()">恢复实时</button>
+      </div>
+    </div>
+
+    <!-- Whole-Day Swapper (Days 2-6) -->
+    <div class="swap-bar" id="swap-bar"></div>
+
+    <!-- Day Summary Banner -->
+    <div class="day-banner" id="day-banner"></div>
+
+    <!-- Day Tip -->
+    <div class="tip-box" id="day-tip"></div>
+
+    <!-- Collapsible Location Cards -->
+    <div id="location-cards-container"></div>
+  </div>
+
+  <!-- TAB 2: DIDI QUICK PLACES -->
+  <div id="page-places" class="page-section">
+    <div class="panel-card">
+      <h2 class="panel-title">🚕 一键复制叫车地名库（高德 / 滴滴）</h2>
+      <p style="font-size:12px;color:#6b7280;margin:0 0 10px;">点击任意地点即可复制标准中文名称，直接粘贴到滴滴出行或高德地图：</p>
+      <div id="places-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: EXPENSE TRACKER -->
+  <div id="page-expenses" class="page-section">
+    <div class="panel-card">
+      <h2 class="panel-title">💰 4人实际费用记账本（RMB ¥）</h2>
+      <div class="exp-summary-grid">
+        <div class="exp-stat">
+          <div class="exp-stat-lbl">当前已记总支出</div>
+          <div class="exp-stat-val" id="exp-total-rmb">¥ 0.00</div>
+        </div>
+        <div class="exp-stat">
+          <div class="exp-stat-lbl">人均支出（4人平摊）</div>
+          <div class="exp-stat-val" id="exp-per-pax">¥ 0.00</div>
+        </div>
+      </div>
+
+      <div class="exp-form">
+        <select id="exp-day">
+          <option value="DAY 1">DAY 1 (12/26)</option>
+          <option value="DAY 2">DAY 2 (12/27)</option>
+          <option value="DAY 3">DAY 3 (12/28)</option>
+          <option value="DAY 4">DAY 4 (12/29)</option>
+          <option value="DAY 5">DAY 5 (12/30)</option>
+          <option value="DAY 6">DAY 6 (12/31)</option>
+          <option value="DAY 7">DAY 7 (01/01)</option>
+        </select>
+        <select id="exp-cat">
+          <option value="交通">🚇 交通 (地铁/滴滴)</option>
+          <option value="餐饮">🍜 餐饮小吃</option>
+          <option value="门票">🎟️ 门票/体验</option>
+          <option value="购物">🛍️ 购物手信</option>
+          <option value="住宿">🏨 住宿/其他</option>
+        </select>
+        <input type="text" id="exp-note" class="full" placeholder="消费项目（如：海底捞晚餐 / 地铁4人票）" />
+        <input type="number" id="exp-amount" step="0.01" placeholder="金额 (RMB ¥)" />
+        <button class="primary-btn" onclick="addExpense()">+ 记录一笔</button>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button class="copy-mini" style="flex:1;padding:8px;font-size:12px;" onclick="exportExpensesWhatsApp()">📤 一键复制账单发微信/WhatsApp</button>
+        <button class="copy-mini" style="padding:8px;font-size:12px;color:#b91c1c;" onclick="clearAllExpenses()">🗑️ 清空</button>
+      </div>
+
+      <div id="expense-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: RIDING & BOOKING TIPS -->
+  <div id="page-tips" class="page-section">
+    <div class="panel-card">
+      <h2 class="panel-title">💡 深圳亲子乘车与预约指南</h2>
+      <div style="font-size:13px;line-height:1.65;color:#374151;">
+        <p><strong>1. 深圳地铁乘车码：</strong>微信或支付宝搜索「深圳地铁乘车码」开通即可刷码进站。1.2米以下儿童免费，1.2m-1.5m半价（9岁和13岁建议在自助机买单程票或各自开通乘车码）。</p>
+        <p><strong>2. 预约提醒（务必提前）：</strong></p>
+        <ul style="padding-left:18px;margin:4px 0 10px;">
+          <li><strong>深圳科学技术馆（光明新馆）：</strong>提前在官方公众号/小程序实名预约门票与科技影视场次。</li>
+          <li><strong>深圳博物馆（历史民俗馆）：</strong>免费免预约或提前公众号确认假期开放时段，周一闭馆（已安排在周日）。</li>
+          <li><strong>大鹏所城接驳巴士：</strong>地铁至溪涌站/黄贝岭站后，留意 E11 路或假日专线巴士，携带小朋友也可视体力直接滴滴前往。</li>
+        </ul>
+        <p><strong>3. 跨年夜（12/31）人流提示：</strong>罗湖万象城、深业上城及华强北晚间人流较多，返程从华强北站搭乘 <strong>7号线（往太安方向）坐5站直达笋岗站</strong>，无需换乘最省心。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-itinerary" onclick="switchNav('itinerary')">
+    <span class="nav-ico">🗺️</span><span>今日行程</span>
+  </button>
+  <button class="nav-item" id="nav-places" onclick="switchNav('places')">
+    <span class="nav-ico">🚕</span><span>叫车地名库</span>
+  </button>
+  <button class="nav-item" id="nav-expenses" onclick="switchNav('expenses')">
+    <span class="nav-ico">💰</span><span>4人费用账本</span>
+  </button>
+  <button class="nav-item" id="nav-tips" onclick="switchNav('tips')">
+    <span class="nav-ico">💡</span><span>乘车与预约</span>
+  </button>
+</nav>
+
+<div id="toast">已复制</div>
+
+<script>
+// ================= 1. PASSCODE LOCK (3825, 7 DAYS) =================
+const PASSCODE = "3825";
+const UNLOCK_KEY = "sz_trip_unlock_ts_v1";
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+let pinBuffer = "";
+
+function checkLock() {
+  const savedTs = parseInt(localStorage.getItem(UNLOCK_KEY) || "0", 10);
+  if (!savedTs || (Date.now() - savedTs) > SEVEN_DAYS_MS) {
+    document.getElementById("lock-screen").classList.remove("hidden");
+  }
+}
+function updatePinDots() {
+  const dots = document.querySelectorAll("#pin-dots .pin-dot");
+  dots.forEach((d, i) => d.classList.toggle("filled", i < pinBuffer.length));
+}
+function pressPin(digit) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += digit;
+  updatePinDots();
+  document.getElementById("pin-error").textContent = "";
+  if (pinBuffer.length === 4) {
+    if (pinBuffer === PASSCODE) {
+      localStorage.setItem(UNLOCK_KEY, String(Date.now()));
+      setTimeout(() => {
+        document.getElementById("lock-screen").classList.add("hidden");
+        showToast("解锁成功 · 本机7天内免密");
+      }, 150);
+    } else {
+      document.getElementById("pin-error").textContent = "密码错误，请重试";
+      pinBuffer = "";
+      setTimeout(updatePinDots, 250);
+    }
+  }
+}
+function clearPin() { pinBuffer = ""; updatePinDots(); document.getElementById("pin-error").textContent = ""; }
+function delPin() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+
+// ================= 2. ITINERARY DATA (COLLAPSIBLE LOCATION CARDS + FULL HOPS) =================
+const dayDates = [
+  { date: "12/26", weekday: "周六", fullDate: "2026-12-26" },
+  { date: "12/27", weekday: "周日", fullDate: "2026-12-27" },
+  { date: "12/28", weekday: "周一", fullDate: "2026-12-28" },
+  { date: "12/29", weekday: "周二", fullDate: "2026-12-29" },
+  { date: "12/30", weekday: "周三", fullDate: "2026-12-30" },
+  { date: "12/31", weekday: "周四", fullDate: "2026-12-31" },
+  { date: "01/01", weekday: "周五", fullDate: "2027-01-01" }
+];
+
+// Blocks 0..6 (Blocks 1..5 correspond to swappable Days 2..6)
+const defaultDayBlocks = [
+  {
+    id: "block-1",
+    title: "深夜抵深 · 专车直达公寓安顿",
+    desc: "凌晨抵达深圳宝安国际机场，直接搭乘网约车/接机前往罗湖笋岗基地，办理入住后充分补眠。",
+    budget: "¥ 110",
+    transitMain: "滴滴/包车直达",
+    pace: "轻松入住",
+    tip: "💡 抵达提示：凌晨机场打车请按指示牌前往网约车上车点，核对车牌后直接导航「深圳富轩服务公寓」。",
+    cards: [
+      {
+        id: "d1-c1",
+        name: "深圳宝安国际机场",
+        timeWindow: "01:15 - 01:45",
+        startMin: 75, endMin: 105,
+        summary: "提取行李 · 步行至网约车上车区出发",
+        queryName: "深圳宝安国际机场",
+        activities: [
+          { time: "01:15", name: "提取托运行李 & 核对随身证件", dur: "30分钟", cat: "交通", est: 0 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "01:45", route: "深圳宝安国际机场 → 深圳富轩服务公寓", mode: "滴滴/包车 · 约45分钟", note: "凌晨地铁已停运，直接点对点送达公寓楼下（约 ¥110）", cat: "交通", est: 110 }
+          ],
+          didiInfo: "约 42 公里 · 车程约 45 分钟 · 预估 ¥100 - ¥120（建议叫舒适型或6座车放行李）",
+          walkInfo: "距离过远（42公里），请直接乘车前往。"
+        }
+      },
+      {
+        id: "d1-c2",
+        name: "深圳富轩服务公寓（入住休息）",
+        timeWindow: "02:30 抵达",
+        startMin: 150, endMin: 600,
+        summary: "办理入住 · 整理行李 · 安心补觉",
+        queryName: "深圳富轩服务公寓",
+        isFinal: true,
+        finalNote: "今日终点站：办理入住后先好好休息，明早 09:30 从容出发开启行程。"
+      }
+    ]
+  },
+  {
+    id: "block-2",
+    title: "历史文化与华强北科技迷宫",
+    desc: "上午参观深圳博物馆了解城市变迁（避开周一闭馆），午后逛卓悦中心与华强北电子科技街。",
+    budget: "¥ 24",
+    transitMain: "地铁 7/2/10 号线",
+    pace: "充实好逛",
+    tip: "💡 路线小贴士：深圳博物馆周一闭馆，安排在周日刚刚好；卓悦中心与华强北餐饮选择极多，孩子会很喜欢科技迷宫。",
+    cards: [
+      {
+        id: "d2-c1",
+        name: "深圳富轩服务公寓（出发）",
+        timeWindow: "09:30 出发",
+        startMin: 570, endMin: 615,
+        summary: "步行至笋岗站 → 地铁7号线转2号线至市民中心站",
+        queryName: "深圳富轩服务公寓",
+        activities: [],
+        transitNext: {
+          trainSteps: [
+            { time: "09:30", route: "深圳富轩服务公寓 → 笋岗站", mode: "步行 · 约20分钟", note: "沿宝安北路步行前往地铁7号线笋岗站", cat: "交通", est: 0 },
+            { time: "09:50", route: "笋岗站 → 华强北站（换乘）", mode: "地铁7号线 · 约10分钟", note: "往西丽湖方向坐5站至华强北站，站内换乘2号线", cat: "交通", est: 12 },
+            { time: "10:02", route: "华强北站 → 市民中心站 B口", mode: "地铁2号线 · 约8分钟", note: "往赤湾方向坐3站至市民中心站，B口出站", cat: "交通", est: 0 },
+            { time: "10:10", route: "市民中心站 B口 → 深圳博物馆", mode: "步行 · 约5分钟", note: "出站即达深圳博物馆（历史民俗馆）", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 7.5 公里 · 车程约 18 分钟 · 预估 ¥22 - ¥28",
+          walkInfo: "距离约 7.5 公里，建议搭乘地铁或滴滴。"
+        }
+      },
+      {
+        id: "d2-c2",
+        name: "深圳博物馆（历史民俗馆）",
+        timeWindow: "10:15 - 12:45",
+        startMin: 615, endMin: 765,
+        summary: "停留 2.5 小时 · 了解深圳改革开放与民俗历史",
+        queryName: "深圳博物馆历史民俗馆",
+        activities: [
+          { time: "10:15", name: "古代深圳 & 近代深圳展厅参观", dur: "1.0小时", cat: "门票", est: 0 },
+          { time: "11:15", name: "深圳改革开放史 & 民俗文化展厅", dur: "1.5小时", cat: "门票", est: 0 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "12:45", route: "深圳博物馆 → 市民中心站", mode: "步行 · 约5分钟", note: "返回市民中心站搭乘地铁2号线", cat: "交通", est: 0 },
+            { time: "12:50", route: "市民中心站 → 岗厦北站", mode: "地铁2号线 · 约3分钟", note: "坐1站即达岗厦北站（深圳之眼枢纽）", cat: "交通", est: 8 },
+            { time: "12:55", route: "岗厦北站 → One Avenue 卓悦中心", mode: "步行 · 约5分钟", note: "连廊直通卓悦中心北区/东区", cat: "交通", est: 0 }
+          ],
+          didiInfo: "仅 1.5 公里 · 车程约 6 分钟 · 预估 ¥12（地铁1站最快）",
+          walkInfo: "步行约 18 分钟（1.4公里），也可直接沿深南大道步行前往。"
+        }
+      },
+      {
+        id: "d2-c3",
+        name: "One Avenue 卓悦中心（午餐）",
+        timeWindow: "13:00 - 14:30",
+        startMin: 780, endMin: 870,
+        summary: "停留 1.5 小时 · 商圈午餐与短暂休整",
+        queryName: "One Avenue卓悦中心",
+        activities: [
+          { time: "13:00", name: "卓悦中心家庭午餐 & 甜品饮品", dur: "1.5小时", cat: "餐饮", est: 180 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "14:30", route: "卓悦中心 → 岗厦北站", mode: "步行 · 约5分钟", note: "步行返回岗厦北站", cat: "交通", est: 0 },
+            { time: "14:35", route: "岗厦北站 → 华强北站", mode: "地铁2号线 · 约5分钟", note: "往莲塘方向坐2站至华强北站", cat: "交通", est: 8 },
+            { time: "14:42", route: "华强北站 → 华强北电子科技迷宫", mode: "步行 · 约3分钟", note: "A口或D口出站即进入赛格/华强电子世界", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 3.2 公里 · 车程约 10 分钟 · 预估 ¥14 - ¥18",
+          walkInfo: "距离约 3.2 公里，地铁仅 2 站（5分钟）最省力。"
+        }
+      },
+      {
+        id: "d2-c4",
+        name: "华强北电子科技迷宫 & 步行街",
+        timeWindow: "14:45 - 18:45",
+        startMin: 885, endMin: 1125,
+        summary: "停留 4.0 小时 · 数码科技探索 + 步行街 + 晚餐",
+        queryName: "华强北商业步行街",
+        activities: [
+          { time: "14:45", name: "科技迷宫数码探索（赛格/华强电子世界）", dur: "1.5小时", cat: "购物", est: 100 },
+          { time: "16:15", name: "华强北商业步行街逛街", dur: "1.0小时", cat: "购物", est: 50 },
+          { time: "17:15", name: "华强北商圈晚餐", dur: "1.5小时", cat: "餐饮", est: 160 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "18:45", route: "华强北步行街 → 华强北站（7号线）", mode: "步行 · 约5分钟", note: "前往7号线站台（往太安方向）", cat: "交通", est: 0 },
+            { time: "18:50", route: "华强北站 → 笋岗站", mode: "地铁7号线 · 约10分钟", note: "坐5站一趟直达，免换乘", cat: "交通", est: 8 },
+            { time: "19:00", route: "笋岗站 → 深圳富轩服务公寓", mode: "步行 · 约20分钟", note: "出站步行返回公寓（若累可直接滴滴起步价）", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 4.5 公里 · 车程约 12 分钟 · 预估 ¥16 - ¥20（晚高峰地铁7号线更稳）",
+          walkInfo: "地铁直达仅10分钟，不建议全程步行。"
+        }
+      },
+      {
+        id: "d2-c5",
+        name: "深圳富轩服务公寓（返回休息）",
+        timeWindow: "19:20 抵达",
+        startMin: 1160, endMin: 1320,
+        summary: "结束充实一天 · 返回公寓自由活动",
+        queryName: "深圳富轩服务公寓",
+        isFinal: true,
+        finalNote: "今日终点站：回到公寓泡茶休息，明早需要前往大鹏半岛，建议早点就寝。"
+      }
+    ]
+  },
+  {
+    id: "block-3",
+    title: "大鹏所城、较场尾海滩与笋岗万象广场",
+    desc: "白天探访明清海防古城大鹏所城与较场尾海岸漫步，傍晚返回市区在华润笋岗万象广场享用晚餐。",
+    budget: "¥ 128",
+    transitMain: "地铁 + 巴士 + 步行",
+    pace: "山海度假",
+    tip: "💡 海边出行提示：前往大鹏车程较长，建议提前备好小零食与防风外套；返程若孩子疲惫，可在莲塘/黄贝岭站直接滴滴回公寓。",
+    cards: [
+      {
+        id: "d3-c1",
+        name: "深圳富轩服务公寓（出发）",
+        timeWindow: "08:30 出发",
+        startMin: 510, endMin: 615,
+        summary: "公寓 → 笋岗站 → 黄贝岭/溪涌接驳 → 大鹏所城",
+        queryName: "深圳富轩服务公寓",
+        activities: [],
+        transitNext: {
+          trainSteps: [
+            { time: "08:30", route: "深圳富轩服务公寓 → 笋岗站", mode: "步行 · 约20分钟", note: "早起出发前往笋岗地铁站", cat: "交通", est: 0 },
+            { time: "08:50", route: "笋岗站 → 黄贝岭站（换乘）", mode: "地铁7号线/2号线 · 约25分钟", note: "换乘2/8号线往溪涌方向", cat: "交通", est: 24 },
+            { time: "09:15", route: "黄贝岭站 → 溪涌站", mode: "地铁8号线 · 约30分钟", note: "沿东部海岸线地铁前往溪涌站", cat: "交通", est: 0 },
+            { time: "09:45", route: "溪涌站 → 大鹏所城", mode: "接驳巴士 · 约45分钟", note: "出站换乘前往大鹏所城专线巴士", cat: "交通", est: 20 }
+          ],
+          didiInfo: "全程约 48 公里 · 车程约 55 分钟 · 预估 ¥110 - ¥140（4人拼专车省去转巴士，体验大幅提升）",
+          walkInfo: "跨区山海路线（48公里），无法步行。"
+        }
+      },
+      {
+        id: "d3-c2",
+        name: "大鹏所城 & 较场尾海滩",
+        timeWindow: "10:30 - 15:00",
+        startMin: 630, endMin: 900,
+        summary: "停留 4.5 小时 · 明清古街 + 海防展馆 + 午餐 + 海滩",
+        queryName: "大鹏所城",
+        activities: [
+          { time: "10:30", name: "明清古街 & 将军第漫步", dur: "1.5小时", cat: "门票", est: 0 },
+          { time: "12:00", name: "大鹏海防历史展馆参观", dur: "1.0小时", cat: "门票", est: 0 },
+          { time: "13:00", name: "古城特色窑鸡/海鲜午餐", dur: "1.0小时", cat: "餐饮", est: 220 },
+          { time: "14:00", name: "较场尾海滩踩沙吹海风", dur: "1.0小时", cat: "门票", est: 0 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "15:00", route: "大鹏所城/较场尾 → 溪涌站", mode: "巴士 · 约45分钟", note: "搭乘返程接驳巴士至溪涌地铁站", cat: "交通", est: 20 },
+            { time: "15:45", route: "溪涌站 → 黄贝岭站（换乘）", mode: "地铁8号线 · 约30分钟", note: "乘8号线返回市区方向", cat: "交通", est: 24 },
+            { time: "16:15", route: "黄贝岭站 → 笋岗站", mode: "地铁转7号线 · 约25分钟", note: "换乘至7号线笋岗站", cat: "交通", est: 0 },
+            { time: "16:40", route: "笋岗站 → 深圳富轩服务公寓", mode: "步行 · 约20分钟", note: "先回公寓稍作梳洗休息", cat: "交通", est: 0 }
+          ],
+          didiInfo: "返程约 48 公里 · 车程约 55 分钟 · 预估 ¥110 - ¥140",
+          walkInfo: "跨区路线，请乘巴士+地铁或滴滴返回。"
+        }
+      },
+      {
+        id: "d3-c3",
+        name: "深圳富轩服务公寓（傍晚休整）",
+        timeWindow: "17:00 - 18:00",
+        startMin: 1020, endMin: 1080,
+        summary: "回房卸下背包 · 换轻便鞋前往旁边商圈",
+        queryName: "深圳富轩服务公寓",
+        activities: [
+          { time: "17:00", name: "回公寓洗漱休整", dur: "1.0小时", cat: "住宿", est: 0 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "18:00", route: "深圳富轩服务公寓 → 华润笋岗万象广场", mode: "步行 · 约10分钟", note: "就在公寓附近，轻松步行即达", cat: "交通", est: 0 }
+          ],
+          didiInfo: "距离极近（约 700 米），无需叫车。",
+          walkInfo: "步行约 10 分钟即达，沿途平路好走。"
+        }
+      },
+      {
+        id: "d3-c4",
+        name: "华润笋岗万象广场（晚餐 & 逛街）",
+        timeWindow: "18:10 - 20:10",
+        startMin: 1090, endMin: 1210,
+        summary: "停留 2.0 小时 · 商场晚餐 1小时 + 逛街 1小时",
+        queryName: "华润笋岗万象广场",
+        activities: [
+          { time: "18:10", name: "笋岗万象广场亲子晚餐", dur: "1.0小时", cat: "餐饮", est: 180 },
+          { time: "19:10", name: "商场休闲逛街 & 买饮品水果", dur: "1.0小时", cat: "购物", est: 60 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "20:10", route: "华润笋岗万象广场 → 深圳富轩服务公寓", mode: "步行 · 约10分钟", note: "饭后散步走回公寓", cat: "交通", est: 0 }
+          ],
+          didiInfo: "步行 10 分钟即到，无需叫车。",
+          walkInfo: "步行约 10 分钟返回公寓。"
+        }
+      },
+      {
+        id: "d3-c5",
+        name: "深圳富轩服务公寓（晚安休息）",
+        timeWindow: "20:20 抵达",
+        startMin: 1220, endMin: 1320,
+        summary: "山海一日圆满结束 · 晚间自由休息",
+        queryName: "深圳富轩服务公寓",
+        isFinal: true,
+        finalNote: "今日终点站：海边吹风后早点休息，明天将前往光明新馆打卡黑科技！"
+      }
+    ]
+  },
+  {
+    id: "block-4",
+    title: "深圳科学技术馆与深圳湾公园",
+    desc: "全天沉浸式打卡光明全新地标「深圳科学技术馆」，傍晚转场深圳湾公园看海景落日与城市天际线。",
+    budget: "¥ 216",
+    transitMain: "地铁 7/6/9 号线",
+    pace: "科技探索",
+    tip: "💡 预约关键：深圳科学技术馆（光明新馆）务必提前在官方小程序预约门票及二楼科技影视场次；馆内餐饮可提前备点干粮。",
+    cards: [
+      {
+        id: "d4-c1",
+        name: "深圳富轩服务公寓（出发）",
+        timeWindow: "08:30 出发",
+        startMin: 510, endMin: 600,
+        summary: "公寓 → 笋岗站 → 八卦岭/银湖转6号线 → 光明站",
+        queryName: "深圳富轩服务公寓",
+        activities: [],
+        transitNext: {
+          trainSteps: [
+            { time: "08:30", route: "深圳富轩服务公寓 → 笋岗站", mode: "步行 · 约20分钟", note: "步行前往7号线笋岗站", cat: "交通", est: 0 },
+            { time: "08:50", route: "笋岗站 → 八卦岭站（换乘）", mode: "地铁7号线 · 约6分钟", note: "往西丽湖方向坐2站至八卦岭站，站内换乘6号线", cat: "交通", est: 28 },
+            { time: "08:58", route: "八卦岭站 → 光明站", mode: "地铁6号线 · 约55分钟", note: "往松岗方向直达光明站（科技馆新馆）", cat: "交通", est: 0 },
+            { time: "09:55", route: "光明站 → 深圳科学技术馆", mode: "步行 · 约5分钟", note: "出站即见巨型飞船造型科技馆", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 36 公里 · 车程约 45 分钟 · 预估 ¥85 - ¥105",
+          walkInfo: "距离 36 公里，地铁6号线直达最准时。"
+        }
+      },
+      {
+        id: "d4-c2",
+        name: "深圳科学技术馆（光明新馆）",
+        timeWindow: "10:00 - 16:00",
+        startMin: 600, endMin: 960,
+        summary: "停留 6.0 小时 · 5大主题楼层 + 午餐 + 科技影视",
+        queryName: "深圳科学技术馆",
+        activities: [
+          { time: "10:00", name: "二楼预厅（宇宙序曲与导览）", dur: "0.5小时", cat: "门票", est: 164 },
+          { time: "10:30", name: "五楼宇宙探源厅（航天/天文互动）", dur: "1.5小时", cat: "门票", est: 0 },
+          { time: "12:00", name: "馆内简餐/午餐休息", dur: "1.0小时", cat: "餐饮", est: 140 },
+          { time: "13:00", name: "四楼智慧产业厅（AI/机器人/通信）", dur: "1.5小时", cat: "门票", est: 0 },
+          { time: "14:30", name: "三楼美好生活厅（生命科学/低碳）", dur: "1.0小时", cat: "门票", est: 0 },
+          { time: "15:30", name: "二楼科技影视体验", dur: "0.5小时", cat: "门票", est: 0 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "16:00", route: "深圳科学技术馆 → 光明站", mode: "步行 · 约5分钟", note: "返回地铁6号线光明站", cat: "交通", est: 0 },
+            { time: "16:05", route: "光明站 → 银湖站（换乘）", mode: "地铁6号线 · 约55分钟", note: "往科学馆方向至银湖站换乘9号线", cat: "交通", est: 28 },
+            { time: "17:02", route: "银湖站 → 深圳湾公园站", mode: "地铁9号线 · 约35分钟", note: "往文锦/前湾方向至深圳湾公园站（D2口出即见海）", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 38 公里 · 车程约 45 分钟 · 预估 ¥90 - ¥115（逛完6小时若孩子累了可直接滴滴直达深圳湾）",
+          walkInfo: "跨区路线，请乘地铁或滴滴。"
+        }
+      },
+      {
+        id: "d4-c3",
+        name: "深圳湾公园（黄昏夜景 & 晚餐）",
+        timeWindow: "17:40 - 20:40",
+        startMin: 1060, endMin: 1240,
+        summary: "停留 3.0 小时 · 滨海黄昏夜景 2小时 + 晚餐 1小时",
+        queryName: "深圳湾公园",
+        activities: [
+          { time: "17:40", name: "深圳湾滨海栈道观海鸥、落日与城市灯光", dur: "2.0小时", cat: "门票", est: 0 },
+          { time: "19:40", name: "欢乐海岸/深圳湾商圈晚餐", dur: "1.0小时", cat: "餐饮", est: 200 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "20:40", route: "深圳湾公园 → 深圳湾公园站", mode: "步行 · 约5分钟", note: "返回地铁9号线深圳湾公园站", cat: "交通", est: 0 },
+            { time: "20:45", route: "深圳湾公园站 → 红岭北站（换乘）", mode: "地铁9号线 · 约35分钟", note: "往文锦方向至红岭北站，站内换乘7号线", cat: "交通", est: 20 },
+            { time: "21:22", route: "红岭北站 → 笋岗站", mode: "地铁7号线 · 约5分钟", note: "往太安方向坐1站即达笋岗站", cat: "交通", est: 0 },
+            { time: "21:28", route: "笋岗站 → 深圳富轩服务公寓", mode: "步行 · 约20分钟", note: "出站步行返回公寓（或滴滴起步价回房）", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 19 公里 · 车程约 28 分钟 · 预估 ¥48 - ¥62",
+          walkInfo: "距离 19 公里，建议地铁9转7号线或滴滴。"
+        }
+      },
+      {
+        id: "d4-c4",
+        name: "深圳富轩服务公寓（返回休息）",
+        timeWindow: "21:50 抵达",
+        startMin: 1310, endMin: 1380,
+        summary: "科技馆 + 海滨夜景充实收官",
+        queryName: "深圳富轩服务公寓",
+        isFinal: true,
+        finalNote: "今日终点站：今日步数较多，回房后放松腿脚、给手机和充电宝充满电。"
+      }
+    ]
+  },
+  {
+    id: "block-5",
+    title: "南头古城与东门老街市井烟火",
+    desc: "上午漫步千年历史的南头古城，探索历史展馆与潮玩文创店；下午转战东门老街品尝地道小吃、体验电玩游乐城。",
+    budget: "¥ 64",
+    transitMain: "地铁 7/12/1 号线 + 滴滴",
+    pace: "悠闲打卡",
+    tip: "💡 出行提示：南头古城南门走到地铁站约10分钟；晚上从东门老街回笋岗公寓非常近，直接打滴滴约15分钟就到，省去挤地铁。",
+    cards: [
+      {
+        id: "d5-c1",
+        name: "深圳富轩服务公寓（出发）",
+        timeWindow: "09:00 出发",
+        startMin: 540, endMin: 620,
+        summary: "公寓 → 笋岗站 → 桃园站转12号线 → 南头古城东门",
+        queryName: "深圳富轩服务公寓",
+        activities: [],
+        transitNext: {
+          trainSteps: [
+            { time: "09:00", route: "深圳富轩服务公寓 → 笋岗站", mode: "步行 · 约20分钟", note: "步行前往地铁7号线笋岗站", cat: "交通", est: 0 },
+            { time: "09:20", route: "笋岗站 → 桃园站（换乘）", mode: "地铁7号线转1号线 · 约45分钟", note: "至桃园站站内换乘12号线", cat: "交通", est: 24 },
+            { time: "10:05", route: "桃园站 → 南头古城站", mode: "地铁12号线 · 约5分钟", note: "坐1站至南头古城站", cat: "交通", est: 0 },
+            { time: "10:12", route: "南头古城站 → 南头古城东门", mode: "步行 · 约5分钟", note: "从东门进入开始游览", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 24 公里 · 车程约 32 分钟 · 预估 ¥58 - ¥72",
+          walkInfo: "距离 24 公里，建议乘地铁或滴滴。"
+        }
+      },
+      {
+        id: "d5-c2",
+        name: "南头古城（历史展馆 & 文创街区）",
+        timeWindow: "10:20 - 14:20",
+        startMin: 620, endMin: 860,
+        summary: "停留 4.0 小时 · 历史展馆 1.5h + 文创店 1.5h + 午餐 1h",
+        queryName: "南头古城",
+        activities: [
+          { time: "10:20", name: "南头古城历史展馆 & 城门遗址", dur: "1.5小时", cat: "门票", est: 0 },
+          { time: "11:50", name: "古城特色文创潮玩小店打卡", dur: "1.5小时", cat: "购物", est: 80 },
+          { time: "13:20", name: "南头古城街区特色午餐", dur: "1.0小时", cat: "餐饮", est: 160 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "14:20", route: "南头古城南门 → 南头古城站", mode: "步行 · 约10分钟", note: "从南门牌坊出，步行前往地铁站", cat: "交通", est: 0 },
+            { time: "14:30", route: "南头古城站 → 桃园站（换乘）", mode: "地铁12号线 · 约5分钟", note: "坐1站至桃园站换乘1号线", cat: "交通", est: 24 },
+            { time: "14:38", route: "桃园站 → 老街站", mode: "地铁1号线 · 约45分钟", note: "往罗湖方向直达老街站", cat: "交通", est: 0 },
+            { time: "15:25", route: "老街站 → 东门老街步行街", mode: "步行 · 约3分钟", note: "出站即进入东门老街核心商圈", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 23 公里 · 车程约 35 分钟 · 预估 ¥55 - ¥70",
+          walkInfo: "1号线一趟直达老街站最方便，无需地面步行暴晒。"
+        }
+      },
+      {
+        id: "d5-c3",
+        name: "东门老街（小吃 · 逛街 · 电玩城）",
+        timeWindow: "15:30 - 19:30",
+        startMin: 930, endMin: 1170,
+        summary: "停留 4.0 小时 · 道地小吃 1.5h + 步行街 1.5h + 电玩城 1h",
+        queryName: "东门老街",
+        activities: [
+          { time: "15:30", name: "东门道地广式/潮汕小吃扫街", dur: "1.5小时", cat: "餐饮", est: 120 },
+          { time: "17:00", name: "东门步行街逛街淘好物", dur: "1.5小时", cat: "购物", est: 100 },
+          { time: "18:30", name: "亲子电玩游乐城互动游戏", dur: "1.0小时", cat: "门票", est: 100 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "19:30", route: "东门老街 → 深圳富轩服务公寓", mode: "滴滴快车 · 约15分钟", note: "距离公寓仅约4公里，直接打滴滴回公寓最省力（约 ¥16）", cat: "交通", est: 16 }
+          ],
+          didiInfo: "约 4.0 公里 · 车程约 15 分钟 · 预估 ¥14 - ¥18（强烈推荐直接打车）",
+          walkInfo: "若乘地铁可从晒布站坐3号线至红岭站转7号线至笋岗站（约25分钟）。"
+        }
+      },
+      {
+        id: "d5-c4",
+        name: "深圳富轩服务公寓（返回休息）",
+        timeWindow: "19:45 抵达",
+        startMin: 1185, endMin: 1320,
+        summary: "古城与老街双打卡结束 · 轻松回房",
+        queryName: "深圳富轩服务公寓",
+        isFinal: true,
+        finalNote: "今日终点站：把战利品放好，明早顺路串联罗湖万象城溜冰与深业上城！"
+      }
+    ]
+  },
+  {
+    id: "block-6",
+    title: "顺路大串联 · 万象城溜冰与深业上城",
+    desc: "上午罗湖万象城潮流文创与真冰溜冰场，中午科学馆站点都德饮茶，下午打卡深业上城彩色小镇与空中连廊，晚上华强北茂业天地海底捞收官。",
+    budget: "¥ 44",
+    transitMain: "地铁 7/9/1/10 号线",
+    pace: "顺路精彩",
+    tip: "💡 顺路不走回头路：7号线转9号线直达罗湖万象城；溜冰记得给孩子带长袜；晚上从华强北站坐7号线5站直达笋岗站免换乘。",
+    cards: [
+      {
+        id: "d6-c1",
+        name: "深圳富轩服务公寓（出发）",
+        timeWindow: "09:45 出发",
+        startMin: 585, endMin: 620,
+        summary: "公寓 → 笋岗站 → 红岭北转9号线 → 鹿丹村站 → 罗湖万象城",
+        queryName: "深圳富轩服务公寓",
+        activities: [],
+        transitNext: {
+          trainSteps: [
+            { time: "09:45", route: "深圳富轩服务公寓 → 笋岗站", mode: "步行 · 约20分钟", note: "步行前往7号线笋岗站", cat: "交通", est: 0 },
+            { time: "10:05", route: "笋岗站 → 红岭北站（换乘）", mode: "地铁7号线 · 约3分钟", note: "往西丽湖方向坐1站至红岭北站，换乘9号线", cat: "交通", est: 8 },
+            { time: "10:10", route: "红岭北站 → 鹿丹村站", mode: "地铁9号线 · 约5分钟", note: "往文锦方向坐2站至鹿丹村站", cat: "交通", est: 0 },
+            { time: "10:15", route: "鹿丹村站 → 罗湖万象城", mode: "步行 · 约5分钟", note: "出站步行直达深圳万象城（罗湖）", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 4.8 公里 · 车程约 14 分钟 · 预估 ¥16 - ¥20",
+          walkInfo: "距离约 4.8 公里，地铁7转9号线仅需8分钟。"
+        }
+      },
+      {
+        id: "d6-c2",
+        name: "罗湖万象城（潮流文创 & 冰纷万象溜冰场）",
+        timeWindow: "10:20 - 13:20",
+        startMin: 620, endMin: 800,
+        summary: "停留 3.0 小时 · 潮流文创 1.0小时 + 溜冰场 2.0小时",
+        queryName: "深圳万象城罗湖店",
+        activities: [
+          { time: "10:20", name: "罗湖万象城潮流文创精品店逛街", dur: "1.0小时", cat: "购物", est: 80 },
+          { time: "11:20", name: "冰纷万象真冰溜冰场亲子滑冰", dur: "2.0小时", cat: "门票", est: 240 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "13:20", route: "罗湖万象城 → 大剧院站", mode: "步行 · 约5分钟", note: "步行至地铁1号线大剧院站", cat: "交通", est: 0 },
+            { time: "13:25", route: "大剧院站 → 科学馆站 F口", mode: "地铁1号线 · 约3分钟", note: "往机场东方向坐1站至科学馆站，F口出站", cat: "交通", est: 8 },
+            { time: "13:28", route: "科学馆站 F口 → 点都德（iN城市广场店）", mode: "步行 · 约2分钟", note: "出站即达iN城市广场点都德", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 2.2 公里 · 车程约 8 分钟 · 预估 ¥13（地铁1站更快）",
+          walkInfo: "步行约 22 分钟（1.8公里），乘1号线1站仅3分钟。"
+        }
+      },
+      {
+        id: "d6-c3",
+        name: "点都德（iN城市广场店 · 广式早茶午餐）",
+        timeWindow: "13:30 - 15:00",
+        startMin: 810, endMin: 900,
+        summary: "停留 1.5 小时 · 招牌红米肠、虾饺、凤爪等茶点",
+        queryName: "点都德iN城市广场店",
+        activities: [
+          { time: "13:30", name: "点都德家庭广式茶点午餐", dur: "1.5小时", cat: "餐饮", est: 220 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "15:00", route: "点都德 → 科学馆站", mode: "步行 · 约2分钟", note: "返回科学馆站乘1号线", cat: "交通", est: 0 },
+            { time: "15:05", route: "科学馆站 → 岗厦站（换乘）", mode: "地铁1号线 · 约5分钟", note: "坐2站至岗厦站，站内换乘10号线", cat: "交通", est: 12 },
+            { time: "15:12", route: "岗厦站 → 冬瓜岭站 E口", mode: "地铁10号线 · 约8分钟", note: "往双拥街方向坐3站至冬瓜岭站，E口直通深业上城", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 5.2 公里 · 车程约 15 分钟 · 预估 ¥18 - ¥22",
+          walkInfo: "距离 5.2 公里，地铁1转10号线E口直达商场内部。"
+        }
+      },
+      {
+        id: "d6-c4",
+        name: "深业上城 UpperHills",
+        timeWindow: "15:20 - 18:50",
+        startMin: 920, endMin: 1130,
+        summary: "停留 3.5 小时 · 彩色小镇 1h + 空中连廊 1h + 潮玩/下午茶 1.5h",
+        queryName: "深业上城",
+        activities: [
+          { time: "15:20", name: "L3层 LOFT 户外多巴胺彩色小镇拍全家福", dur: "1.0小时", cat: "门票", est: 0 },
+          { time: "16:20", name: "空中景观生态连廊漫步（通往莲花山/笔架山方向）", dur: "1.0小时", cat: "门票", est: 0 },
+          { time: "17:20", name: "室内潮玩精品店逛街 & 休闲下午茶", dur: "1.5小时", cat: "餐饮", est: 100 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "18:50", route: "深业上城 → 冬瓜岭站", mode: "步行 · 约3分钟", note: "由商场连廊返回地铁10号线冬瓜岭站", cat: "交通", est: 0 },
+            { time: "18:55", route: "冬瓜岭站 → 华新站（换乘）", mode: "地铁10号线 · 约5分钟", note: "往福田口岸方向坐2站至华新站，换乘7号线", cat: "交通", est: 8 },
+            { time: "19:02", route: "华新站 → 华强北站 A口", mode: "地铁7号线 · 约2分钟", note: "往太安方向坐1站至华强北站，A口直达茂业天地", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 4.2 公里 · 车程约 14 分钟 · 预估 ¥16 - ¥20",
+          walkInfo: "地铁仅3站，A口直通茂业天地最快捷。"
+        }
+      },
+      {
+        id: "d6-c5",
+        name: "华强北茂业天地（海底捞晚餐 & 地下街）",
+        timeWindow: "19:05 - 21:35",
+        startMin: 1145, endMin: 1295,
+        summary: "停留 2.5 小时 · 海底捞晚餐 1.5小时 + 地下街步行街 1.0小时",
+        queryName: "华强北茂业天地",
+        activities: [
+          { time: "19:05", name: "茂业天地9楼海底捞家庭晚餐", dur: "1.5小时", cat: "餐饮", est: 320 },
+          { time: "20:35", name: "华强北地下街 & 步行街饭后消食逛街", dur: "1.0小时", cat: "购物", est: 50 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "21:35", route: "茂业天地 → 华强北站（7号线）", mode: "步行 · 约3分钟", note: "下楼即达7号线站厅", cat: "交通", est: 0 },
+            { time: "21:40", route: "华强北站 → 笋岗站", mode: "地铁7号线 · 约10分钟", note: "往太安方向坐5站一趟直达，免换乘", cat: "交通", est: 8 },
+            { time: "21:50", route: "笋岗站 → 深圳富轩服务公寓", mode: "步行 · 约20分钟", note: "步行返回公寓（若拎行李可滴滴起步价）", cat: "交通", est: 0 }
+          ],
+          didiInfo: "约 4.5 公里 · 车程约 12 分钟 · 预估 ¥16 - ¥20",
+          walkInfo: "7号线直达笋岗站仅10分钟。"
+        }
+      },
+      {
+        id: "d6-c6",
+        name: "深圳富轩服务公寓（打包行李休息）",
+        timeWindow: "22:10 抵达",
+        startMin: 1330, endMin: 1410,
+        summary: "整理全部行李与手信 · 核对明早送机",
+        queryName: "深圳富轩服务公寓",
+        isFinal: true,
+        finalNote: "今日终点站：睡前把所有行李箱打包完毕，把护照、身份证、充电宝单独放在随身包！"
+      }
+    ]
+  },
+  {
+    id: "block-7",
+    title: "元旦清晨返程 · 平安回家",
+    desc: "清晨从深圳富轩服务公寓出发前往深圳宝安国际机场，办理值机与托运，结束愉快的7天6夜深圳亲子之旅。",
+    budget: "¥ 110",
+    transitMain: "提前预约送机",
+    pace: "平安返程",
+    tip: "💡 返程检查清单：退房前检查床头充电器、浴室洗漱包与保险箱；充电宝必须随身携带，不可托运。",
+    cards: [
+      {
+        id: "d7-c1",
+        name: "深圳富轩服务公寓（退房出发）",
+        timeWindow: "06:15 出发",
+        startMin: 375, endMin: 425,
+        summary: "退房核对行李 → 专车/滴滴前往宝安机场",
+        queryName: "深圳富轩服务公寓",
+        activities: [
+          { time: "06:00", name: "退房交还房卡 · 清点随身行李与证件", dur: "15分钟", cat: "住宿", est: 0 }
+        ],
+        transitNext: {
+          trainSteps: [
+            { time: "06:15", route: "深圳富轩服务公寓 → 深圳宝安国际机场", mode: "预约送机/滴滴 · 约45分钟", note: "建议前一晚预约好6:15送机专车，点对点直达航站楼出发层（约 ¥110）", cat: "交通", est: 110 }
+          ],
+          didiInfo: "约 42 公里 · 清晨不堵车约 42 - 48 分钟 · 预估 ¥100 - ¥120",
+          walkInfo: "请搭乘预约送机或滴滴前往机场。"
+        }
+      },
+      {
+        id: "d7-c2",
+        name: "深圳宝安国际机场（值机起飞）",
+        timeWindow: "07:05 抵达机场",
+        startMin: 425, endMin: 560,
+        summary: "办理值机托运 → 安检登机 → 平安返程",
+        queryName: "深圳宝安国际机场",
+        isFinal: true,
+        finalNote: "旅途圆满结束：祝全家一路顺风，新年快乐！🎉"
+      }
+    ]
+  }
+];
+
+const quickPlaces = [
+  { name: "深圳富轩服务公寓", tag: "住宿基地", note: "罗湖区笋岗地铁站附近" },
+  { name: "深圳宝安国际机场", tag: "机场交通", note: "出发层/网约车上车点" },
+  { name: "深圳博物馆（历史民俗馆）", tag: "DAY 2", note: "福田区市民中心A区" },
+  { name: "One Avenue 卓悦中心", tag: "DAY 2", note: "福田区岗厦北站旁" },
+  { name: "华强北商业步行街", tag: "DAY 2/6", note: "福田区华强北地铁站" },
+  { name: "大鹏所城", tag: "DAY 3", note: "大鹏新区鹏飞路" },
+  { name: "较场尾海滩", tag: "DAY 3", note: "大鹏所城对面海岸" },
+  { name: "华润笋岗万象广场", tag: "DAY 3", note: "罗湖区笋岗基地旁" },
+  { name: "深圳科学技术馆（光明新馆）", tag: "DAY 4", note: "光明区地铁6号线光明站" },
+  { name: "深圳湾公园", tag: "DAY 4", note: "南山区地铁9号线深圳湾公园站D2口" },
+  { name: "南头古城", tag: "DAY 5", note: "南山区深南大道南头古城东门" },
+  { name: "东门老街", tag: "DAY 5", note: "罗湖区地铁1/3号线老街站" },
+  { name: "深圳万象城（罗湖店）", tag: "DAY 6", note: "罗湖区宝安南路1881号（冰纷万象溜冰场）" },
+  { name: "点都德（iN城市广场店）", tag: "DAY 6", note: "福田区科学馆站F口" },
+  { name: "深业上城 UpperHills", tag: "DAY 6", note: "福田区冬瓜岭站E口" },
+  { name: "华强北茂业天地", tag: "DAY 6", note: "福田区华强北站A口（9楼海底捞）" }
+];
+
+// ================= 3. STATE MANAGEMENT =================
+const ORDER_KEY = "sz_trip_day_order_v1";
+const DONE_KEY = "sz_trip_done_cards_v1";
+const EXP_KEY = "sz_trip_expenses_v1";
+const THEME_KEY = "sz_trip_theme_v1";
+
+let dayOrder = JSON.parse(localStorage.getItem(ORDER_KEY) || "[0,1,2,3,4,5,6]");
+let doneCards = JSON.parse(localStorage.getItem(DONE_KEY) || "{}");
+let expenses = JSON.parse(localStorage.getItem(EXP_KEY) || "[]");
+let activeDayIdx = 0;
+let expandedCards = {};
+let simMinutes = null;
+
+function saveState() {
+  localStorage.setItem(ORDER_KEY, JSON.stringify(dayOrder));
+  localStorage.setItem(DONE_KEY, JSON.stringify(doneCards));
+  localStorage.setItem(EXP_KEY, JSON.stringify(expenses));
+}
+
+// ================= 4. THEME & NAVIGATION =================
+function setTheme(name) {
+  document.body.classList.remove("theme-orange", "theme-purple");
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
+  if (name === "orange") {
+    document.body.classList.add("theme-orange");
+    document.getElementById("btn-theme-orange").classList.add("active");
+  } else if (name === "purple") {
+    document.body.classList.add("theme-purple");
+    document.getElementById("btn-theme-purple").classList.add("active");
+  } else {
+    document.getElementById("btn-theme-green").classList.add("active");
+  }
+  localStorage.setItem(THEME_KEY, name);
+}
+
+function switchNav(tab) {
+  document.querySelectorAll(".page-section").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  document.getElementById("page-" + tab).classList.add("active");
+  document.getElementById("nav-" + tab).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (tab === "expenses") renderExpenses();
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("已复制：" + txt)).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast("已复制：" + txt);
+}
+
+// ================= 5. COUNTDOWN & WEATHER =================
+function updateCountdown() {
+  const target = new Date("2026-12-26T00:00:00+08:00").getTime();
+  const endTrip = new Date("2027-01-01T23:59:59+08:00").getTime();
+  const now = Date.now();
+  const valEl = document.getElementById("countdown-val");
+  const subEl = document.getElementById("countdown-sub");
+
+  if (now < target) {
+    const diff = target - now;
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    valEl.textContent = `${d}天 ${String(h).padStart(2,'0')}时 ${String(m).padStart(2,'0')}分 ${String(s).padStart(2,'0')}秒`;
+    subEl.textContent = "距离 2026.12.26 出发深圳";
+  } else if (now <= endTrip) {
+    const dayNum = Math.floor((now - target) / (1000 * 60 * 60 * 24)) + 1;
+    valEl.textContent = `🎉 旅程进行中 · DAY ${dayNum}`;
+    subEl.textContent = "祝深圳亲子之旅玩得尽兴！";
+  } else {
+    valEl.textContent = "✅ 旅程圆满完成";
+    subEl.textContent = "2026.12.26 - 2027.01.01 回忆满满";
+  }
+}
+
+async function fetchShenzhenWeather() {
+  // Fetch live Shenzhen weather from Open-Meteo (no API key needed) when online
+  try {
+    const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=22.5431&longitude=114.0579&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai");
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.current_weather) {
+      const cur = Math.round(data.current_weather.temperature);
+      const tMin = Math.round(data.daily.temperature_2m_min[0]);
+      const tMax = Math.round(data.daily.temperature_2m_max[0]);
+      document.getElementById("weather-val").textContent = `深圳实况 ${cur}°C (${tMin}~${tMax}°C)`;
+      document.getElementById("weather-sub").textContent = "12月底常年12~21°C · 早晚备防风外套";
+    }
+  } catch (e) {
+    // Offline fallback stays intact
+  }
+}
+
+// ================= 6. WHOLE-DAY SWAPPER (DAYS 2-6) =================
+function swapDays(idxA, idxB) {
+  if (idxA < 1 || idxA > 5 || idxB < 1 || idxB > 5 || idxA === idxB) return;
+  const tmp = dayOrder[idxA];
+  dayOrder[idxA] = dayOrder[idxB];
+  dayOrder[idxB] = tmp;
+  saveState();
+  activeDayIdx = idxB;
+  renderAll();
+  showToast(`已将 DAY ${idxA + 1} 与 DAY ${idxB + 1} 整天行程对调`);
+}
+
+function resetDayOrder() {
+  dayOrder = [0, 1, 2, 3, 4, 5, 6];
+  saveState();
+  renderAll();
+  showToast("已恢复默认 7 天行程顺序");
+}
+
+// ================= 7. REAL-TIME PACE TRACKER =================
+function applySimTime() {
+  const val = document.getElementById("sim-time-input").value;
+  if (!val) return;
+  const [hh, mm] = val.split(":").map(Number);
+  simMinutes = hh * 60 + mm;
+  updatePaceTracker();
+  renderCards();
+}
+function clearSimTime() {
+  simMinutes = null;
+  updatePaceTracker();
+  renderCards();
+}
+
+function getCurrentCheckMinutes() {
+  if (simMinutes !== null) return { mins: simMinutes, isSim: true };
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  const todayStr = `${yyyy}-${mm}-${dd}`;
+  if (todayStr === dayDates[activeDayIdx].fullDate) {
+    return { mins: now.getHours() * 60 + now.getMinutes(), isSim: false };
+  }
+  return null;
+}
+
+function updatePaceTracker() {
+  const badge = document.getElementById("pace-badge");
+  const msg = document.getElementById("pace-msg");
+  const block = defaultDayBlocks[dayOrder[activeDayIdx]];
+  const timeState = getCurrentCheckMinutes();
+
+  if (!timeState) {
+    badge.className = "pace-badge";
+    badge.textContent = "待出发 / 非当日";
+    msg.textContent = `当前查看 DAY ${activeDayIdx + 1}（${dayDates[activeDayIdx].date}）。旅途中会自动按手机时间比对进度，也可点下方测试模拟时间。`;
+    return;
+  }
+
+  const nowM = timeState.mins;
+  const hh = String(Math.floor(nowM / 60)).padStart(2, "0");
+  const mm = String(nowM % 60).padStart(2, "0");
+  const prefix = timeState.isSim ? `[模拟 ${hh}:${mm}] ` : `[当前 ${hh}:${mm}] `;
+
+  // Check for overdue unchecked cards
+  const overdueCard = block.cards.find(c => !doneCards[c.id] && nowM > c.endMin);
+  const currentCard = block.cards.find(c => nowM >= c.startMin && nowM <= c.endMin);
+  const nextCard = block.cards.find(c => nowM < c.startMin);
+
+  if (overdueCard) {
+    const lateBy = nowM - overdueCard.endMin;
+    badge.className = "pace-badge behind";
+    badge.textContent = `🟠 略微超时 ${lateBy} 分钟`;
+    msg.textContent = `${prefix}「${overdueCard.name}」原定 ${formatMins(overdueCard.endMin)} 结束尚未勾选，建议加快节奏或改乘滴滴追回时间。`;
+  } else if (currentCard) {
+    const left = currentCard.endMin - nowM;
+    badge.className = "pace-badge";
+    badge.textContent = "🟢 准时进行中";
+    msg.textContent = `${prefix}正在进行「${currentCard.name}」（${currentCard.timeWindow}），距离下一阶段还有约 ${left} 分钟。`;
+  } else if (nextCard) {
+    const wait = nextCard.startMin - nowM;
+    badge.className = "pace-badge ahead";
+    badge.textContent = "🔵 进度超前 / 候场中";
+    msg.textContent = `${prefix}目前节奏充裕，距离下一站「${nextCard.name}」（${formatMins(nextCard.startMin)}）还有 ${wait} 分钟。`;
+  } else {
+    badge.className = "pace-badge";
+    badge.textContent = "✅ 今日行程已结束";
+    msg.textContent = `${prefix}今日全部时间段已完成，好好休息！`;
+  }
+}
+
+function formatMins(totalM) {
+  const h = String(Math.floor(totalM / 60)).padStart(2, "0");
+  const m = String(totalM % 60).padStart(2, "0");
+  return `${h}:${m}`;
+}
+
+// ================= 8. RENDER ITINERARY & COLLAPSIBLE LOCATION CARDS =================
+function renderDayTabs() {
+  const wrap = document.getElementById("day-tabs");
+  wrap.innerHTML = dayDates.map((d, i) => `
+    <div class="day-pill ${i === activeDayIdx ? 'active' : ''}" onclick="selectDay(${i})">
+      <div class="d-num">DAY ${i + 1}</div>
+      <div class="d-date">${d.date} ${d.weekday}</div>
+    </div>
+  `).join("");
+}
+
+function selectDay(idx) {
+  activeDayIdx = idx;
+  renderAll();
+}
+
+function renderSwapBar() {
+  const bar = document.getElementById("swap-bar");
+  if (activeDayIdx === 0 || activeDayIdx === 6) {
+    bar.innerHTML = `
+      <span style="color:#6b7280;">🔒 <strong>DAY ${activeDayIdx + 1}</strong> 为抵达/返程固定日期，不可对调（DAY 2 - DAY 6 支持随时整天互换）</span>
+    `;
+    return;
+  }
+  const options = [1, 2, 3, 4, 5]
+    .filter(i => i !== activeDayIdx)
+    .map(i => `<option value="${i}">DAY ${i + 1} (${dayDates[i].date})</option>`)
+    .join("");
+
+  bar.innerHTML = `
+    <span style="font-weight:700;color:var(--text);">🔄 整天机动调换：</span>
+    <div class="swap-controls">
+      <select id="swap-target" class="swap-select">${options}</select>
+      <button class="swap-btn" onclick="swapDays(${activeDayIdx}, parseInt(document.getElementById('swap-target').value,10))">与本日互换</button>
+      <button class="reset-btn" onclick="resetDayOrder()">重置</button>
+    </div>
+  `;
+}
+
+function renderBannerAndTip() {
+  const block = defaultDayBlocks[dayOrder[activeDayIdx]];
+  const dInfo = dayDates[activeDayIdx];
+  const totalCards = block.cards.length;
+  const doneCount = block.cards.filter(c => doneCards[c.id]).length;
+
+  document.getElementById("day-banner").innerHTML = `
+    <div class="banner-top">
+      <span class="banner-day-tag">DAY ${activeDayIdx + 1} · ${dInfo.date} ${dInfo.weekday}</span>
+      <span class="banner-done-tag">已完成 ${doneCount}/${totalCards}</span>
+    </div>
+    <h2 class="banner-title">${block.title}</h2>
+    <p class="banner-desc">${block.desc}</p>
+    <div class="banner-metrics">
+      <div class="metric-box">
+        <div class="metric-lbl">交通+门票预估</div>
+        <div class="metric-val">${block.budget}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-lbl">主力交通</div>
+        <div class="metric-val">${block.transitMain}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-lbl">游玩节奏</div>
+        <div class="metric-val">${block.pace}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("day-tip").textContent = block.tip;
+
+  // Overall progress across all 7 days
+  let allTotal = 0, allDone = 0;
+  dayOrder.forEach(bIdx => {
+    defaultDayBlocks[bIdx].cards.forEach(c => {
+      allTotal++;
+      if (doneCards[c.id]) allDone++;
+    });
+  });
+  const pct = allTotal ? Math.round((allDone / allTotal) * 100) : 0;
+  document.getElementById("overall-progress").textContent = `进度 ${pct}%`;
+}
+
+function toggleCardExpand(cardId) {
+  expandedCards[cardId] = !expandedCards[cardId];
+  renderCards();
+}
+
+function toggleCardDone(e, cardId) {
+  e.stopPropagation();
+  doneCards[cardId] = !doneCards[cardId];
+  saveState();
+  renderBannerAndTip();
+  updatePaceTracker();
+  renderCards();
+}
+
+function switchTransitMode(e, cardId, mode) {
+  e.stopPropagation();
+  ["train", "didi", "walk"].forEach(m => {
+    const tab = document.getElementById(`mtab-${cardId}-${m}`);
+    const panel = document.getElementById(`mpanel-${cardId}-${m}`);
+    if (tab && panel) {
+      tab.classList.toggle("active", m === mode);
+      panel.classList.toggle("active", m === mode);
+    }
+  });
+}
+
+function renderCards() {
+  const container = document.getElementById("location-cards-container");
+  const block = defaultDayBlocks[dayOrder[activeDayIdx]];
+  const timeState = getCurrentCheckMinutes();
+  const nowM = timeState ? timeState.mins : null;
+
+  container.innerHTML = block.cards.map((card, idx) => {
+    const isExp = !!expandedCards[card.id];
+    const isDone = !!doneCards[card.id];
+    const isCurrent = nowM !== null && nowM >= card.startMin && nowM <= card.endMin;
+    const nextCard = block.cards[idx + 1];
+    const photoUrl = `https://image.baidu.com/search/index?tn=baiduimage&word=${encodeURIComponent("深圳 " + card.queryName)}`;
+
+    let bodyHtml = "";
+    if (card.isFinal) {
+      bodyHtml = `
+        <div class="action-toolbar">
+          <button class="tool-chip" onclick="copyText('${card.queryName}')">📋 复制地名</button>
+          <a class="tool-chip" href="${photoUrl}" target="_blank" rel="noopener">🖼️ 看实景图</a>
+        </div>
+        <div class="step-item">
+          <div class="step-info">
+            <div class="step-time">${card.timeWindow}</div>
+            <div class="step-route">${card.finalNote}</div>
+          </div>
+          <button class="add-exp-mini" onclick="quickLogExpense('DAY ${activeDayIdx + 1}', '住宿', '${card.name}', 0)">+ ¥</button>
+        </div>
+      `;
+    } else {
+      const actHtml = (card.activities && card.activities.length) ? `
+        <div class="section-hdr"><span>📍 本站停留与时间分配</span></div>
+        <div class="step-list">
+          ${card.activities.map(a => `
+            <div class="step-item">
+              <div class="step-info">
+                <div class="step-time">${a.time} · 预计 ${a.dur}</div>
+                <div class="step-route">${a.name}</div>
+              </div>
+              <button class="add-exp-mini" onclick="quickLogExpense('DAY ${activeDayIdx + 1}', '${a.cat}', '${a.name}', ${a.est})">+ ¥</button>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const tn = card.transitNext;
+      const nextLabel = nextCard ? `前往下一站：${nextCard.name}` : "下一程交通";
+      const transitHtml = tn ? `
+        <div class="section-hdr"><span>🧭 ${nextLabel}（逐站详细路线）</span></div>
+        <div class="mode-box">
+          <div class="mode-tabs">
+            <button id="mtab-${card.id}-train" class="mode-tab active" onclick="switchTransitMode(event, '${card.id}', 'train')">🚇 地铁/公交</button>
+            <button id="mtab-${card.id}-didi" class="mode-tab" onclick="switchTransitMode(event, '${card.id}', 'didi')">🚕 滴滴预估</button>
+            <button id="mtab-${card.id}-walk" class="mode-tab" onclick="switchTransitMode(event, '${card.id}', 'walk')">🚶 步行参考</button>
+          </div>
+          <div id="mpanel-${card.id}-train" class="mode-panel active">
+            <div class="step-list">
+              ${tn.trainSteps.map(s => `
+                <div class="step-item">
+                  <div class="step-info">
+                    <div class="step-time">${s.time} · ${s.mode}</div>
+                    <div class="step-route">${s.route}</div>
+                    <div class="step-note">${s.note}</div>
+                  </div>
+                  <button class="add-exp-mini" onclick="quickLogExpense('DAY ${activeDayIdx + 1}', '${s.cat}', '${s.route}', ${s.est})">+ ¥</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div id="mpanel-${card.id}-didi" class="mode-panel">
+            <div class="alt-card">
+              <div><strong>🚕 滴滴/网约车方案：</strong><br>${tn.didiInfo}</div>
+              ${nextCard ? `<button class="copy-mini" onclick="copyText('${nextCard.queryName}')">复制终点</button>` : ""}
+            </div>
+          </div>
+          <div id="mpanel-${card.id}-walk" class="mode-panel">
+            <div class="alt-card">
+              <div><strong>🚶 步行方案：</strong><br>${tn.walkInfo}</div>
+            </div>
+          </div>
+        </div>
+      ` : "";
+
+      bodyHtml = `
+        <div class="action-toolbar">
+          <button class="tool-chip" onclick="copyText('${card.queryName}')">📋 复制本站地名</button>
+          <a class="tool-chip" href="${photoUrl}" target="_blank" rel="noopener">🖼️ 看实景图</a>
+        </div>
+        ${actHtml}
+        ${transitHtml}
+      `;
+    }
+
+    return `
+      <div class="loc-card ${isExp ? 'expanded' : ''} ${isCurrent ? 'current-active' : ''} ${isDone ? 'completed-card' : ''}">
+        <div class="loc-header" onclick="toggleCardExpand('${card.id}')">
+          <div class="loc-check ${isDone ? 'checked' : ''}" onclick="toggleCardDone(event, '${card.id}')">${isDone ? '✓' : ''}</div>
+          <div class="loc-main">
+            <div class="loc-top-meta">
+              <span class="card-num-badge">地点 ${idx + 1}</span>
+              <span class="time-badge">${card.timeWindow}</span>
+              ${isCurrent ? '<span class="live-pill">● 当前时段</span>' : ''}
+            </div>
+            <h3 class="loc-title">${card.name}</h3>
+            <div class="loc-sub-summary">${card.summary}</div>
+          </div>
+          <div class="expand-chevron">${isExp ? '收起 ▲' : '详情 ▼'}</div>
+        </div>
+        <div class="loc-body">${bodyHtml}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ================= 9. PLACES & EXPENSE TRACKER =================
+function renderPlaces() {
+  document.getElementById("places-list").innerHTML = quickPlaces.map(p => `
+    <div class="step-item" style="margin-bottom:8px;">
+      <div class="step-info">
+        <div class="step-time">${p.tag}</div>
+        <div class="step-route">${p.name}</div>
+        <div class="step-note">${p.note}</div>
+      </div>
+      <button class="copy-mini" onclick="copyText('${p.name}')">📋 复制</button>
+    </div>
+  `).join("");
+}
+
+function quickLogExpense(dayStr, cat, note, estAmount) {
+  switchNav("expenses");
+  document.getElementById("exp-day").value = dayStr;
+  document.getElementById("exp-cat").value = cat;
+  document.getElementById("exp-note").value = note;
+  document.getElementById("exp-amount").value = estAmount > 0 ? estAmount : "";
+  document.getElementById("exp-amount").focus();
+  showToast("已带入项目，输入实际金额即可保存");
+}
+
+function addExpense() {
+  const day = document.getElementById("exp-day").value;
+  const cat = document.getElementById("exp-cat").value;
+  const note = document.getElementById("exp-note").value.trim() || cat;
+  const amount = parseFloat(document.getElementById("exp-amount").value);
+  if (isNaN(amount) || amount <= 0) {
+    showToast("请输入有效的 RMB 金额");
+    return;
+  }
+  expenses.unshift({
+    id: Date.now(),
+    day,
+    cat,
+    note,
+    amount
+  });
+  saveState();
+  document.getElementById("exp-note").value = "";
+  document.getElementById("exp-amount").value = "";
+  renderExpenses();
+  showToast(`已记录 ¥${amount.toFixed(2)}`);
+}
+
+function deleteExpense(id) {
+  expenses = expenses.filter(e => e.id !== id);
+  saveState();
+  renderExpenses();
+}
+
+function clearAllExpenses() {
+  if (!expenses.length) return;
+  if (confirm("确定要清空当前手机上的所有记账记录吗？")) {
+    expenses = [];
+    saveState();
+    renderExpenses();
+    showToast("已清空记账记录");
+  }
+}
+
+function renderExpenses() {
+  const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+  document.getElementById("exp-total-rmb").textContent = `¥ ${total.toFixed(2)}`;
+  document.getElementById("exp-per-pax").textContent = `¥ ${(total / 4).toFixed(2)}`;
+
+  const list = document.getElementById("expense-list");
+  if (!expenses.length) {
+    list.innerHTML = `<p style="text-align:center;color:#9ca3af;font-size:13px;padding:16px 0;">暂无消费记录，可从行程卡片点「+ ¥」或上方直接录入。</p>`;
+    return;
+  }
+  list.innerHTML = expenses.map(e => `
+    <div class="exp-row">
+      <div>
+        <div style="font-weight:700;color:#111827;">[${e.day} · ${e.cat}] ${e.note}</div>
+        <div style="font-size:11px;color:#6b7280;">人均 ¥${(e.amount / 4).toFixed(2)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <strong style="color:var(--primary-dark);">¥${e.amount.toFixed(2)}</strong>
+        <button class="del-btn" onclick="deleteExpense(${e.id})">删除</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function exportExpensesWhatsApp() {
+  if (!expenses.length) {
+    showToast("当前还没有记账记录可导出");
+    return;
+  }
+  const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+  const lines = [
+    "📊 【深圳亲子7天6夜 · 家庭记账明细】",
+    `💰 累计总支出：¥${total.toFixed(2)}（4人人均 ¥${(total / 4).toFixed(2)}）`,
+    "------------------------"
+  ];
+  expenses.slice().reverse().forEach((e, idx) => {
+    lines.push(`${idx + 1}. [${e.day}][${e.cat}] ${e.note}：¥${e.amount.toFixed(2)}`);
+  });
+  copyText(lines.join("
+"));
+}
+
+// ================= 10. INIT =================
+function renderAll() {
+  renderDayTabs();
+  renderSwapBar();
+  renderBannerAndTip();
+  updatePaceTracker();
+  renderCards();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  checkLock();
+  const savedTheme = localStorage.getItem(THEME_KEY) || "green";
+  setTheme(savedTheme);
+  // Auto-select today's trip day if currently within Dec 26, 2026 - Jan 1, 2027
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const foundIdx = dayDates.findIndex(d => d.fullDate === todayStr);
+  if (foundIdx >= 0) activeDayIdx = foundIdx;
+
+  renderAll();
+  renderPlaces();
+  renderExpenses();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  setInterval(updatePaceTracker, 60000);
+  fetchShenzhenWeather();
+});
+</script>
+</body>
+</html>
